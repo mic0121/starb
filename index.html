@@ -120,23 +120,52 @@ html,body{height:var(--vh,100%);overflow:hidden;background:#f3f3f1;font-family:"
 .press{position:absolute;border-radius:22%;background:rgba(0,0,0,.28);pointer-events:none;opacity:0;transition:opacity .18s}
 .press.on{opacity:1;transition:none}
 
+
 /* ---------- RÉGLAGES ---------- */
-#set{background:#f2f2f7;z-index:100;overflow-y:auto;padding:calc(var(--top) + 10px) 0 60px;display:none;font-family:-apple-system,Helvetica,sans-serif}
-#set.on{display:block}
-#set h2{font-size:30px;font-weight:700;padding:6px 18px 4px}
-#set .hint{font-size:13px;color:#6d6d72;padding:4px 18px 8px;line-height:1.4}
-#set .grp{background:#fff;border-radius:12px;margin:8px 14px 18px;overflow:hidden}
-#set label,#set .row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #e5e5ea;font-size:16px;gap:10px}
-#set label:last-child,#set .row:last-child{border-bottom:0}
-#set input[type=text],#set input[type=number],#set select{font-size:16px;border:0;text-align:right;background:transparent;color:#007aff;max-width:55%;font-family:inherit}
+#set{background:#f2f2f7;z-index:100;font-family:-apple-system,"SF Pro Text",Helvetica,sans-serif;color:#000;transform:translateY(100%);transition:transform .38s cubic-bezier(.2,.9,.25,1);visibility:hidden;display:flex;flex-direction:column}
+#set.on{transform:none;visibility:visible}
+#set .shd{flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:calc(var(--top) + 8px) 18px 10px;background:rgba(242,242,247,.86);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:.5px solid rgba(0,0,0,.08)}
+#set .shT{font-size:32px;font-weight:700;letter-spacing:-.4px}
+#set .shT small{display:block;font-size:13px;font-weight:500;color:#8a8a8e;letter-spacing:0;margin-bottom:2px}
+#set .xb{width:32px;height:32px;border-radius:50%;background:#e3e3e8;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#666;margin-bottom:6px}
+#set .sbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 0 30px}
+#set .cap{font-size:13px;color:#6d6d72;padding:18px 32px 7px;text-transform:uppercase;letter-spacing:.2px}
+#set .hint{font-size:12.5px;color:#8a8a8e;padding:7px 32px 0;line-height:1.4}
+#set .grp{background:#fff;border-radius:14px;margin:0 16px;overflow:hidden}
+#set .row{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:8px 14px 8px 0;margin-left:14px;border-bottom:.5px solid #e1e1e6;font-size:16px;gap:10px}
+#set .row:last-child{border-bottom:0}
+#set .row.col{flex-direction:column;align-items:stretch;gap:9px;padding:11px 14px 12px 0}
+#set .row.tap:active{background:#e9e9ee}
+#set .lb{display:flex;align-items:center;gap:12px;min-width:0}
+#set .lb i{font-style:normal;width:29px;height:29px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;flex:none}
+#set .lb span{display:flex;flex-direction:column}
+#set .lb small{font-size:12.5px;color:#8a8a8e;margin-top:1px}
+#set .chev{color:#c4c4c7;font-size:22px;line-height:1}
+#set input[type=text]{font-size:16px;border:0;text-align:right;background:transparent;color:#8a8a8e;width:52%;font-family:inherit;outline:none;-webkit-user-select:text;user-select:text}
 #set input[type=file]{display:none}
-#set .btn{color:#007aff}
-#set .go{background:var(--g2);color:#fff;border-radius:14px;text-align:center;padding:15px;font-weight:700;font-size:17px;margin:4px 14px 12px}
-#set .cap{font-size:13px;color:#6d6d72;padding:0 18px;text-transform:uppercase;letter-spacing:.3px;margin-top:6px}
-#set .ok{color:#34c759;font-size:14px}
-#set textarea{width:100%;min-height:190px;border:0;font-size:14px;line-height:1.45;padding:12px 14px;font-family:inherit;resize:vertical;-webkit-user-select:text;user-select:text}
-#set .wide{display:block;padding:12px 14px;color:#007aff;font-size:16px;border-bottom:1px solid #e5e5ea}
-#set .wide:last-child{border-bottom:0}
+#set .btn{color:#007aff;font-size:16px;white-space:nowrap}
+#set .btn.red{color:#ff3b30}
+#set .sg{display:flex;background:#eeeef0;border-radius:9px;padding:2px;width:100%}
+#set .sg button{flex:1;border:0;background:transparent;font:600 13.5px -apple-system,sans-serif;color:#000;padding:7px 4px;border-radius:7px;transition:background .2s,box-shadow .2s}
+#set .sg button.on{background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+#set .chk{color:#007aff;font-size:18px;font-weight:700;opacity:0;transition:opacity .15s}
+#set .on>.chk{opacity:1}
+#set .stp{display:flex;align-items:center;background:#eeeef0;border-radius:9px;overflow:hidden;flex:none}
+#set .stp b{width:36px;height:32px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:400;color:#007aff}
+#set .stp b:active{background:#dcdce0}
+#set .stp input{width:54px;height:32px;border:0;background:#fff;text-align:center;font:600 16px -apple-system,sans-serif;outline:none;-webkit-user-select:text;user-select:text;border-radius:0}
+#set .sw{position:relative;width:51px;height:31px;flex:none}
+#set .sw input{opacity:0;width:0;height:0;position:absolute}
+#set .sw span{position:absolute;inset:0;background:#e9e9ea;border-radius:16px;transition:background .25s}
+#set .sw span:after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.2);transition:transform .25s}
+#set .sw input:checked+span{background:#34c759}
+#set .sw input:checked+span:after{transform:translateX(20px)}
+#set textarea{display:block;width:100%;min-height:170px;border:0;font-size:13.5px;line-height:1.5;padding:12px 14px;font-family:inherit;resize:vertical;outline:none;-webkit-user-select:text;user-select:text}
+#set select{font:16px -apple-system,sans-serif;border:0;background:transparent;color:#007aff;outline:none;max-width:100%;text-align:right}
+#set .ph{width:46px;height:46px;border-radius:10px;object-fit:cover;background:#eeeef0;flex:none}
+#set .sfoot{flex:none;padding:10px 16px calc(var(--bot) + 6px);background:rgba(242,242,247,.9);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:.5px solid rgba(0,0,0,.08)}
+#set .go{background:var(--g2);color:#fff;border-radius:14px;text-align:center;padding:15px;font-weight:700;font-size:17px;transition:transform .1s}
+#set .go:active{transform:scale(.98)}
 
 /* peek */
 .peekD{position:absolute;left:16px;bottom:3px;font-size:9.5px;color:rgba(255,255,255,.2);font-weight:500;white-space:nowrap}
@@ -183,9 +212,12 @@ html,body{height:var(--vh,100%);overflow:hidden;background:#f3f3f1;font-family:"
 #edBar{position:absolute;left:8px;right:8px;bottom:calc(var(--bot) + 6px);background:rgba(28,28,30,.94);border-radius:16px;padding:10px;color:#fff;font:14px -apple-system,sans-serif;z-index:5}
 #edBar.top{bottom:auto;top:calc(var(--top) + 4px)}
 #edBar .r{display:flex;gap:6px;align-items:center}
+#edBar .r2{margin-top:8px}
+#edBar .sp{flex:1}
+#edBar .b:active{opacity:.7}
 #edBar select{flex:1;font-size:15px;padding:7px;border-radius:9px;border:0}
 #edBar .b{background:#3a3a3c;border-radius:9px;padding:8px 10px;white-space:nowrap}
-#edBar .b.p{background:#0a84ff}
+#edBar .b.p{background:#0a84ff;font-weight:700;padding:8px 14px}
 #edBar .t{font-size:12px;color:#bbb;margin-top:7px;line-height:1.35}
 </style>
 </head>
@@ -326,70 +358,78 @@ html,body{height:var(--vh,100%);overflow:hidden;background:#f3f3f1;font-family:"
 
 <!-- ================= RÉGLAGES ================= -->
 <div id="set">
- <h2>Réglages</h2>
- <div class="hint">Pour revenir ici : touche l’icône du compte (la tête) dans l’app, ou 3 fois tout en haut du faux écran d’accueil.</div>
+ <div class="shd"><div class="shT"><small>Étoiles · outil de mentalisme</small>Réglages</div><div class="xb" id="sClose">✕</div></div>
+ <div class="sbody">
 
- <div class="cap">Mode</div>
- <div class="grp">
-  <label>Démarrer sur
-   <select id="sMode"><option value="predict">Faux écran d’accueil (Predict)</option><option value="app">L’app directement (Ajout)</option></select></label>
-  <label>Déclencheur (Ajout)
-   <select id="sTrig">
-    <option value="facedown">Face cachée → retournée</option>
-    <option value="visible">Verrouiller / rouvrir</option>
-    <option value="tap">Prochain toucher</option>
-    <option value="pull">Tirer pour actualiser</option>
-    <option value="rub">Frotter la carte</option>
-   </select></label>
-  <div class="row"><span>Capteurs (face cachée)</span><span class="btn" id="sPerm">Autoriser</span></div>
+  <div class="cap">Départ</div>
+  <div class="grp">
+   <div class="row col"><div class="lb"><i style="background:#296242">▶</i><span>Démarrer sur</span></div>
+    <div class="sg" id="sMode"><button data-v="predict">Faux écran d’accueil</button><button data-v="app">L’app (Ajout)</button></div></div>
+  </div>
+
+  <div class="cap">Déclencheur (écran Récompenses)</div>
+  <div class="grp" id="sTrig">
+   <div class="row tap" data-v="facedown"><div class="lb"><i style="background:#ff9f0a">⟲</i><span>Face cachée → retournée<small>Il retourne le téléphone</small></span></div><span class="chk">✓</span></div>
+   <div class="row tap" data-v="visible"><div class="lb"><i style="background:#5e5ce6">🔒</i><span>Verrouiller / rouvrir<small>Il déverrouille lui-même</small></span></div><span class="chk">✓</span></div>
+   <div class="row tap" data-v="tap"><div class="lb"><i style="background:#30b0c7">☝</i><span>Prochain toucher<small>« Touche la carte »</small></span></div><span class="chk">✓</span></div>
+   <div class="row tap" data-v="pull"><div class="lb"><i style="background:#34c759">↓</i><span>Tirer pour actualiser</span></div><span class="chk">✓</span></div>
+   <div class="row tap" data-v="rub"><div class="lb"><i style="background:#ff375f">≋</i><span>Frotter la carte</span></div><span class="chk">✓</span></div>
+  </div>
+  <div class="grp" style="margin-top:10px">
+   <div class="row"><div class="lb"><i style="background:#8e8e93">◎</i><span>Capteurs<small>Requis pour « face cachée »</small></span></div><span class="btn" id="sPerm">Autoriser</span></div>
+  </div>
+  <div class="hint">L’animation ne joue que sur l’écran Récompenses. Secours toujours actif : double-toucher la carte verte.</div>
+
+  <div class="cap">Compte</div>
+  <div class="grp">
+   <div class="row"><div class="lb"><i style="background:#296242">☺</i><span>Prénom</span></div><input type="text" id="sName"></div>
+   <div class="row"><div class="lb"><i style="background:#c8a865">★</i><span>Solde de départ</span></div><div class="stp"><b data-d="-1">−</b><input type="number" id="sBase" inputmode="numeric"><b data-d="1">+</b></div></div>
+   <div class="row"><div class="lb"><i style="background:#a2845e">⌛</i><span>Étoiles qui expirent</span></div><div class="stp"><b data-d="-1">−</b><input type="number" id="sExp" inputmode="numeric"><b data-d="1">+</b></div></div>
+   <div class="row"><div class="lb"><i style="background:#ff9500">📅</i><span>Date d’expiration</span></div><input type="text" id="sExpD"></div>
+  </div>
+
+  <div class="cap">Saisie secrète</div>
+  <div class="grp">
+   <div class="row tap" id="sZones"><div class="lb"><i style="background:#0a84ff">⌨</i><span>Configurer les touches<small>Chiffres, +1 / +10, Effacer, OK</small></span></div><span class="chev">›</span></div>
+  </div>
+  <div class="hint">Mode BOUTON : les touches +1 et +10 sont des bandes invisibles au bord gauche de l’écran, vis-à-vis des boutons de volume. Ton pouce touche l’écran juste à côté des boutons.</div>
+
+  <div class="cap">Menu et calories</div>
+  <div class="grp">
+   <div class="row"><div class="lb"><i style="background:#ff6b35">🔥</i><span>Calories forcées</span></div><div class="stp"><b data-d="-10">−</b><input type="number" id="sCal" inputmode="numeric"><b data-d="10">+</b></div></div>
+   <div class="row col"><div class="lb"><i style="background:#bf5af2">👁</i><span>Peek de l’item choisi</span></div>
+    <div class="sg" id="sPeek"><button data-v="discret">Discret</button><button data-v="card">Récemment consulté</button><button data-v="off">Aucun</button></div></div>
+  </div>
+  <div class="cap">Contenu du menu</div>
+  <div class="grp"><textarea id="sMenu" spellcheck="false"></textarea></div>
+  <div class="hint">Une ligne par catégorie : « Catégorie : item, item ». Une * devant un item = NOUVEAU. « Nourriture » = sans formats.</div>
+
+  <div class="cap">Photos des items</div>
+  <div class="grp">
+   <div class="row"><div class="lb"><img class="ph" id="sPhPrev" alt=""><select id="sPhItem"></select></div></div>
+   <div class="row"><span class="btn" id="sPhBtn">Choisir une photo…</span><span class="btn red" id="sPhDel">Retirer</span><input type="file" id="sPh" accept="image/*"></div>
+  </div>
+  <div class="hint">Tes propres photos (sur fond uni, c’est plus beau). Sans photo, une illustration est utilisée.</div>
+
+  <div class="cap">Apparence</div>
+  <div class="grp">
+   <div class="row tap" id="sHomeBtn"><div class="lb"><i style="background:#1c1c1e">▦</i><span>Capture d’écran d’accueil<small id="sHomeSt">Pour le faux écran d’accueil</small></span></div><span class="chev">›</span></div>
+   <div class="row"><div class="lb"><i style="background:#636366">⏱</i><span>Masquer l’heure de la capture</span></div><label class="sw"><input type="checkbox" id="sBar"><span></span></label></div>
+   <div class="row tap" id="sIconBtn"><div class="lb"><i style="background:#296242">◉</i><span>Icône de l’app<small id="sIconSt">Avant « Ajouter à l’écran d’accueil »</small></span></div><span class="chev">›</span></div>
+  </div>
+  <input type="file" id="sHome" accept="image/*"><input type="file" id="sIcon" accept="image/*">
+  <div class="hint">Réglages : icône du compte (la tête) dans l’app, ou 3 touchers tout en haut du faux écran d’accueil.</div>
  </div>
-
- <div class="cap">Compte</div>
- <div class="grp">
-  <label>Prénom<input type="text" id="sName"></label>
-  <label>Solde de départ<input type="number" id="sBase" inputmode="numeric"></label>
-  <label>Étoiles qui expirent<input type="number" id="sExp" inputmode="numeric"></label>
-  <label>Date d’expiration<input type="text" id="sExpD"></label>
- </div>
-
- <div class="cap">Claviers invisibles</div>
- <div class="grp">
-  <div class="wide" id="sZones">Configurer les claviers invisibles…</div>
- </div>
- <div class="hint">Place chaque touche (0-9, Effacer, OK) où tu veux, écran par écran : faux écran d’accueil, Accueil, Récompenses, Menu. Sur le faux écran d’accueil, OK = valider et ouvrir l’app (mets-le sur l’icône Starbucks). Sur le Menu, OK force les calories.</div>
-
- <div class="cap">Menu et calories</div>
- <div class="grp">
-  <label>Calories forcées<input type="number" id="sCal" inputmode="numeric"></label>
-  <label>Peek de l’item choisi
-   <select id="sPeek"><option value="discret">Discret (sur la carte verte)</option><option value="card">« Récemment consulté »</option><option value="off">Aucun</option></select></label>
- </div>
- <div class="hint">Le menu : une ligne par catégorie, « Catégorie : item, item, item ». Mets * devant un item pour l’étiquette NOUVEAU. Les catégories qui contiennent « Nourriture » n’ont pas de formats.</div>
- <div class="grp"><textarea id="sMenu"></textarea></div>
-
- <div class="cap">Faux écran d’accueil</div>
- <div class="grp">
-  <div class="row"><span>Capture d’écran d’accueil</span><span class="btn" id="sHomeBtn">Choisir…</span><input type="file" id="sHome" accept="image/*"></div>
-  <label>Masquer l’heure de la capture<input type="checkbox" id="sBar"></label>
- </div>
-
- <div class="cap">Icône de l’app</div>
- <div class="grp">
-  <div class="row"><span>Image de l’icône (avant « Ajouter à l’écran d’accueil »)</span><span class="btn" id="sIconBtn">Choisir…</span><input type="file" id="sIcon" accept="image/*"></div>
- </div>
-
- <div class="go" id="sGo">Lancer</div>
+ <div class="sfoot"><div class="go" id="sGo">Lancer le tour</div></div>
 </div>
 
 <!-- ================= ÉDITEUR DE ZONES ================= -->
 <div id="editor">
  <div id="edBoxes"></div>
  <div id="edBar">
-  <div class="r">
-   <select id="edScr"><option value="home">Faux écran d’accueil</option><option value="accueil">App : Accueil</option><option value="rec">App : Récompenses</option><option value="menu">App : Menu</option></select>
-   <span class="b" id="edMove">⇅</span><span class="b" id="edAll">Tout on/off</span><span class="b" id="edReset">Défaut</span><span class="b p" id="edDone">OK</span>
-  </div>
-  <div class="t">Glisse une touche pour la déplacer · rond bleu = taille · double-toucher = activer / désactiver (rouge = inactive) · ⇅ = déplacer cette barre</div>
+  <div class="r"><select id="edScr"><option value="home">Faux écran d’accueil</option><option value="accueil">App : Accueil</option><option value="rec">App : Récompenses</option><option value="menu">App : Menu</option></select></div>
+  <div class="r r2"><span class="b" id="edMove">⇅ Barre</span><span class="b" id="edAll">Tout on/off</span><span class="b" id="edReset">Défaut</span><span class="sp"></span><span class="b p" id="edDone">Enregistrer</span></div>
+  <div class="t">Glisse pour déplacer · rond bleu = taille · double-toucher = activer/désactiver (rouge = inactive)</div>
  </div>
 </div>
 
@@ -462,7 +502,9 @@ function kind(cat,name){const c=(cat+' '+name).toLowerCase();
  if(/frappuccino/.test(c))return 'frap';
  if(/froid|glac|cold|rafra|frapp/.test(c))return 'cold';
  return 'hot';}
-function itemPic(cat,name,sz){
+const PH={};
+function itemPic(cat,name,sz,hero){
+ if(PH[name])return `<img src="${PH[name]}" style="width:${sz}px;height:${sz}px;object-fit:${hero?'contain':'cover'};border-radius:${hero?'18px':'50%'};display:block">`;
  const [a,b]=PAL[hash(name)%PAL.length], k=kind(cat,name);
  let g;
  if(k==='food')g=`<ellipse cx="40" cy="58" rx="30" ry="6" fill="#fff"/><path d="M14 52c0-16 12-26 26-26s26 10 26 26z" fill="${a}"/><path d="M22 44c6-6 30-6 36 0" stroke="${b}" stroke-width="3" fill="none"/>`;
@@ -492,7 +534,7 @@ function calFor(k,s){const c=calLive!=null?calLive:+S.cal;return k==='food'?c:[M
 function openItem(cat,name){
  const k=kind(cat,name); curSize=1;
  lastItem={cat,name}; renderPeek();
- $('#iPic').innerHTML=itemPic(cat,name,190);
+ $('#iPic').innerHTML=itemPic(cat,name,190,true);
  $('#iName').textContent=name;
  $('#iDesc').textContent=DESC[k];
  const food=k==='food'||/nourriture/i.test(cat);
@@ -532,21 +574,23 @@ function markArmed(on){$('#balCard').classList.toggle('armed',on);$('#scrRec').c
 function arm(n){armed=n;armedAt=Date.now();markArmed(true);faceDownSeen=false}
 
 /* ---------- claviers invisibles configurables ---------- */
-const KEYS=['1','2','3','4','5','6','7','8','9','C','0','OK'];
-const LBL={C:'Effacer',OK:'OK'};
+const GK=['1','2','3','4','5','6','7','8','9','C','0','OK'];
+const KEYS=['P1','P10',...GK];
+const LBL={C:'Effacer',OK:'OK',P1:'+1',P10:'+10'};
+const edge=(on=true)=>({P1:{x:0,y:20,w:5,h:7,on},P10:{x:0,y:28.5,w:5,h:7,on}});
 function gridZones(x0,y0,x1,y1,on=true){
  const w=(x1-x0)/3,h=(y1-y0)/4,o={};
- KEYS.forEach((k,i)=>{o[k]={x:x0+(i%3)*w,y:y0+Math.floor(i/3)*h,w,h,on}});return o;
+ GK.forEach((k,i)=>{o[k]={x:x0+(i%3)*w,y:y0+Math.floor(i/3)*h,w,h,on}});return {...edge(on),...o};
 }
 function homeZones(){
  const COLX=[14.6,38.1,61.9,85.4],ROWY=[14.6,25.4,36.3,47.1,57.9,68.7,92.3],W=18.6,H=8.6;
  const at=(r,c)=>({x:COLX[c-1]-W/2,y:ROWY[r-1]-H/2,w:W,h:H,on:true});
  return {'1':at(3,1),'2':at(3,2),'3':at(3,3),'4':at(4,1),'5':at(4,2),'6':at(4,3),'7':at(5,1),'8':at(5,2),'9':at(5,3),'0':at(6,2),
-  C:{x:5,y:10,w:42,h:20.5,on:true},OK:at(4,4)};
+  C:{x:5.5,y:10,w:41.5,h:20.5,on:true},OK:at(4,4),...edge(true)};
 }
 const ZDEF=()=>({home:homeZones(),accueil:gridZones(2,36,98,65),rec:gridZones(4,26,96,51),menu:gridZones(2,30,98,85,false)});
 let Z=ZDEF();
-try{const z=JSON.parse(localStorage.getItem('sbx_zones')||'null');if(z)Z={...Z,...z}}catch(e){}
+try{const z=JSON.parse(localStorage.getItem('sbx_zones')||'null');if(z)for(const k in Z)if(z[k])Z[k]={...Z[k],...z[k]}}catch(e){}
 const saveZ=()=>{try{localStorage.setItem('sbx_zones',JSON.stringify(Z))}catch(e){}};
 function curScreen(){
  if($('#home').classList.contains('on'))return 'home';
@@ -564,6 +608,7 @@ function pressFx(z){
 }
 function keyPress(scr,k,z){
  if(k==='C'){buf=0;typed=false;return}
+ if(k==='P1'||k==='P10'){buf+=k==='P1'?1:10;typed=true;return}
  if(k!=='OK'){buf=buf*10+(+k);typed=true;return}
  const n=typed?buf:null;buf=0;typed=false;
  if(scr==='home'){launch(z,n);return}
@@ -573,7 +618,7 @@ function keyPress(scr,k,z){
 // un seul écouteur (phase de capture) : déclencheur « prochain toucher », puis claviers
 document.addEventListener('click',e=>{
  if($('#set').classList.contains('on')||$('#editor').classList.contains('on'))return;
- if(S.trig==='tap'&&armed&&Date.now()-armedAt>500&&curScreen()!=='home'){e.stopPropagation();e.preventDefault();fire();return}
+ if(S.trig==='tap'&&armed&&Date.now()-armedAt>500&&cur==='scrRec'&&curScreen()==='rec'){e.stopPropagation();e.preventDefault();fire();return}
  const scr=curScreen();if(!scr)return;
  const hit=zoneAt(scr,e.clientX,e.clientY);if(!hit)return;
  e.stopPropagation();e.preventDefault();
@@ -618,7 +663,7 @@ $('#edScr').addEventListener('change',e=>edShow(e.target.value));
 $('#edMove').addEventListener('click',()=>$('#edBar').classList.toggle('top'));
 $('#edAll').addEventListener('click',()=>{const zs=Z[edScr],on=!KEYS.every(k=>zs[k].on);KEYS.forEach(k=>zs[k].on=on);saveZ();edShow(edScr)});
 $('#edReset').addEventListener('click',()=>{Z[edScr]=ZDEF()[edScr];saveZ();edShow(edScr)});
-$('#edDone').addEventListener('click',()=>{$('#editor').classList.remove('on');openSet()});
+$('#edDone').addEventListener('click',()=>{saveZ();$('#editor').classList.remove('on');$('#home').classList.remove('on');show('scrAccueil');openSet()});
 
 /* ---------- recharge (saisie à la vue) ---------- */
 let rl=0;
@@ -636,11 +681,10 @@ $('#rlGo').addEventListener('click',()=>{
 
 /* ---------- animation ---------- */
 function fire(){
- if(!armed||busy)return;
+ if(!armed||busy||cur!=='scrRec'||$('#home').classList.contains('on'))return;
  busy=true; const n=armed; armed=0; markArmed(false);
  const from=bal,to=bal+n,t0=performance.now(),D=Math.min(2600,1100+n*25);
- const card=cur==='scrRec'?$('#bigCard'):$('#balCard');
- if(cur!=='scrRec'&&cur!=='scrAccueil')show('scrAccueil');
+ const card=$('#bigCard');
  card.classList.remove('pulse');void card.offsetWidth;card.classList.add('pulse');
  burst(card);
  const step=t=>{
@@ -668,7 +712,7 @@ function burst(card){
 
 /* ---------- déclencheurs ---------- */
 let lastCardTap=0;
-['#balCard','#bigCard'].forEach(s=>$(s).addEventListener('click',()=>{const t=Date.now();if(t-lastCardTap<350)fire();lastCardTap=t}));
+$('#bigCard').addEventListener('click',()=>{const t=Date.now();if(t-lastCardTap<350)fire();lastCardTap=t});
 document.addEventListener('visibilitychange',()=>{
  if(document.visibilityState==='visible'){fitH();greet();if(S.trig==='visible'&&armed)setTimeout(fire,700)}
 });
@@ -677,7 +721,7 @@ window.addEventListener('deviceorientation',e=>{
  if(S.trig!=='facedown'||!armed||e.beta==null)return;
  const b=Math.abs(e.beta), g=Math.abs(e.gamma||0);
  if(b>140&&g<40)faceDownSeen=true;
- else if(faceDownSeen&&b<75){faceDownSeen=false;setTimeout(fire,350)}
+ else if(faceDownSeen&&b<75&&cur==='scrRec'){faceDownSeen=false;setTimeout(fire,350)}
 });
 $('#sPerm').addEventListener('click',async()=>{
  try{
@@ -687,7 +731,7 @@ $('#sPerm').addEventListener('click',async()=>{
   }else $('#sPerm').textContent='Autorisé ✓';
  }catch(e){$('#sPerm').textContent='Erreur'}
 });
-(()=>{const sc=$('#scrAccueil');let y0=null,dy=0;
+(()=>{const sc=$('#scrRec');let y0=null,dy=0;
  sc.addEventListener('touchstart',e=>{y0=sc.scrollTop<=0?e.touches[0].clientY:null;dy=0},{passive:true});
  sc.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;$('#ptr').style.opacity=Math.min(1,dy/90)},{passive:true});
  sc.addEventListener('touchend',()=>{
@@ -695,7 +739,7 @@ $('#sPerm').addEventListener('click',async()=>{
   else $('#ptr').style.opacity=0; y0=null;
  });
 })();
-['#balCard','#bigCard'].forEach(sel=>{const el=$(sel);let lx=null,dir=0,n=0,t0=0;
+['#bigCard'].forEach(sel=>{const el=$(sel);let lx=null,dir=0,n=0,t0=0;
  el.addEventListener('touchstart',e=>{lx=e.touches[0].clientX;dir=0;n=0;t0=Date.now()},{passive:true});
  el.addEventListener('touchmove',e=>{const x=e.touches[0].clientX,d=Math.sign(x-lx);if(Math.abs(x-lx)>12){if(d&&d!==dir){n++;dir=d}lx=x}
   if(S.trig==='rub'&&armed&&n>=5&&Date.now()-t0<2500){n=0;fire()}},{passive:true});
@@ -722,7 +766,7 @@ function processHome(file){
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   x.drawImage(img,0,0,W,H);
   if(S.bar){const sy=Math.round(H*.068),sh=Math.round(H*.02);x.drawImage(cv,0,sy,W,sh,0,0,W,sy)}
-  cv.toBlob(async bl=>{await put('home',bl);await loadHome();$('#sHomeBtn').textContent='Chargée ✓'},'image/jpeg',.92);
+  cv.toBlob(async bl=>{await put('home',bl);await loadHome();$('#sHomeSt').textContent='Chargée ✓'},'image/jpeg',.92);
  };
  img.src=URL.createObjectURL(file);
 }
@@ -745,33 +789,61 @@ $('#sIcon').addEventListener('change',e=>{
  const f=e.target.files[0];if(!f)return;const img=new Image();
  img.onload=()=>{const cv=document.createElement('canvas');cv.width=cv.height=180;const x=cv.getContext('2d');
   const s=Math.min(img.width,img.height);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,180,180);
-  const u=cv.toDataURL('image/png');try{localStorage.setItem('sbx_icon',u)}catch(e){}setIcon(u);$('#sIconBtn').textContent='Chargée ✓'};
+  const u=cv.toDataURL('image/png');try{localStorage.setItem('sbx_icon',u)}catch(e){}setIcon(u);$('#sIconSt').textContent='Chargée ✓'};
  img.src=URL.createObjectURL(f);
 });
 
 /* ---------- réglages ---------- */
+const segSet=(id,v)=>$$('#'+id+' [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+const segGet=id=>{const o=$('#'+id+' .on');return o?o.dataset.v:null};
+['sMode','sPeek','sTrig'].forEach(id=>$('#'+id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)segSet(id,b.dataset.v)}));
+$$('#set .stp').forEach(st=>st.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const i=st.querySelector('input');i.value=Math.max(0,(parseInt(i.value)||0)+(+b.dataset.d))}));
 function fillSet(){
- $('#sMode').value=S.mode;$('#sTrig').value=S.trig;$('#sName').value=S.name;$('#sBase').value=S.base;
- $('#sExp').value=S.exp;$('#sExpD').value=S.expD;$('#sBar').checked=S.bar;
- $('#sCal').value=S.cal;$('#sPeek').value=S.peek;$('#sMenu').value=S.menu;
+ segSet('sMode',S.mode);segSet('sTrig',S.trig);segSet('sPeek',S.peek);
+ $('#sName').value=S.name;$('#sBase').value=S.base;$('#sExp').value=S.exp;$('#sExpD').value=S.expD;
+ $('#sBar').checked=S.bar;$('#sCal').value=S.cal;$('#sMenu').value=S.menu;fillPh();
 }
 function readSet(){
- S.mode=$('#sMode').value;S.trig=$('#sTrig').value;S.name=$('#sName').value||'Michael';
+ S.mode=segGet('sMode')||'predict';S.trig=segGet('sTrig')||'facedown';S.peek=segGet('sPeek')||'discret';
+ S.name=$('#sName').value.trim()||'Michael';
  S.base=Math.max(0,parseInt($('#sBase').value)||0);S.exp=Math.max(0,parseInt($('#sExp').value)||0);
- S.expD=$('#sExpD').value||'1 juin';S.cal=Math.max(0,parseInt($('#sCal').value)||0);
- S.peek=$('#sPeek').value;S.menu=$('#sMenu').value.trim()||MENU_DEF;save();
+ S.expD=$('#sExpD').value.trim()||'1 juin';S.cal=Math.max(0,parseInt($('#sCal').value)||0);
+ S.menu=$('#sMenu').value.trim()||MENU_DEF;save();
 }
-function openSet(){fillSet();$('#set').classList.add('on')}
-$('#sGo').addEventListener('click',()=>{readSet();$('#set').classList.remove('on');start()});
-// Réglages : icône du compte (la tête)
+function openSet(){fillSet();$('#set').classList.add('on');$('#set .sbody').scrollTop=0}
+function closeSet(){$('#set').classList.remove('on');$$('#set input').forEach(i=>i.blur())}
+$('#sGo').addEventListener('click',()=>{readSet();closeSet();start()});
+$('#sClose').addEventListener('click',()=>{readSet();closeSet();greet();renderMenu();renderPeek();if(!armed)setBal(bal)});
+$('#sMenu').addEventListener('change',()=>{S.menu=$('#sMenu').value.trim()||MENU_DEF;fillPh()});
 $('#profileBtn').addEventListener('click',openSet);
-// Faux écran d'accueil : 3 touchers rapides tout en haut
 let tt=[];
 document.addEventListener('pointerdown',e=>{
- if(!$('#home').classList.contains('on')||$('#editor').classList.contains('on')||e.clientY>60)return;
+ if(!$('#home').classList.contains('on')||$('#editor').classList.contains('on')||$('#set').classList.contains('on')||e.clientY>60)return;
  const n=Date.now();tt=tt.filter(t=>n-t<700);tt.push(n);
  if(tt.length>=3){tt=[];openSet()}
 },true);
+
+/* photos */
+let phList=[];try{phList=JSON.parse(localStorage.getItem('sbx_ph')||'[]')}catch(e){}
+const savePhList=()=>{try{localStorage.setItem('sbx_ph',JSON.stringify(phList))}catch(e){}};
+async function loadPhotos(){for(const n of phList){const b=await get('ph:'+n).catch(()=>null);if(b)PH[n]=URL.createObjectURL(b)}renderMenu();renderPeek()}
+function fillPh(){
+ const sel=$('#sPhItem'),cur0=sel.value;
+ sel.innerHTML=parseMenu().map(c=>`<optgroup label="${c.cat}">`+c.items.map(it=>`<option value="${it.name.replace(/"/g,'&quot;')}">${PH[it.name]?'✓ ':''}${it.name}</option>`).join('')+'</optgroup>').join('');
+ if(cur0)sel.value=cur0; phPrev();
+}
+function phPrev(){const n=$('#sPhItem').value;$('#sPhPrev').src=PH[n]||'data:image/gif;base64,R0lGODlhAQABAAAAACw=';}
+$('#sPhItem').addEventListener('change',phPrev);
+$('#sPhBtn').addEventListener('click',()=>$('#sPh').click());
+$('#sPh').addEventListener('change',e=>{
+ const f=e.target.files[0],n=$('#sPhItem').value;if(!f||!n)return;
+ const img=new Image();img.onload=()=>{
+  const m=700,k=Math.min(1,m/Math.max(img.width,img.height)),cv=document.createElement('canvas');
+  cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+  cv.toBlob(async bl=>{await put('ph:'+n,bl);PH[n]=URL.createObjectURL(bl);if(!phList.includes(n)){phList.push(n);savePhList()}fillPh();renderMenu();renderPeek()},'image/jpeg',.86);
+ };img.src=URL.createObjectURL(f);e.target.value='';
+});
+$('#sPhDel').addEventListener('click',async()=>{const n=$('#sPhItem').value;if(!PH[n])return;delete PH[n];phList=phList.filter(x=>x!==n);savePhList();await put('ph:'+n,null);fillPh();renderMenu();renderPeek()});
 
 function start(){
  bal=+S.base;armed=0;markArmed(false);buf=0;typed=false;calLive=null;lastItem=null;
@@ -784,6 +856,7 @@ let ic=null;try{ic=localStorage.getItem('sbx_icon')}catch(e){}
 setIcon(ic||defaultIcon());
 loadHome();
 start();
+loadPhotos();
 let first=true;try{first=!localStorage.getItem('sbx_set')}catch(e){}
 if(first)openSet();
 })();
