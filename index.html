@@ -167,6 +167,17 @@ html,body{height:var(--vh,100%);overflow:hidden;background:#f3f3f1;font-family:"
 #set .go{background:var(--g2);color:#fff;border-radius:14px;text-align:center;padding:15px;font-weight:700;font-size:17px;transition:transform .1s}
 #set .go:active{transform:scale(.98)}
 
+/* clavier Récompenses */
+#kpSheet{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#f2f2f2;border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.18);padding:12px 10px calc(var(--bot) + 8px);transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.9,.25,1)}
+#kpSheet.on{transform:none}
+#kpVeil{position:fixed;inset:0;z-index:59;display:none}
+#kpVeil.on{display:block}
+#kpDisp{text-align:center;font:600 34px -apple-system,sans-serif;height:44px;color:#1e1e1e;letter-spacing:1px}
+#kpGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+#kpGrid div{height:56px;background:#fff;border-radius:9px;display:flex;align-items:center;justify-content:center;font:400 26px -apple-system,sans-serif;box-shadow:0 1px 0 rgba(0,0,0,.18)}
+#kpGrid div:active{background:#d1d1d6}
+#kpGrid .ok{background:#296242;color:#fff;font-weight:600;font-size:19px}
+#kpGrid .fn{background:#dadadf}
 /* peek */
 .peekD{position:absolute;left:16px;bottom:3px;font-size:9.5px;color:rgba(255,255,255,.2);font-weight:500;white-space:nowrap}
 #peekCard{display:none}
@@ -351,6 +362,9 @@ html,body{height:var(--vh,100%);overflow:hidden;background:#f3f3f1;font-family:"
  </nav>
 </div>
 
+<div id="kpVeil"></div>
+<div id="kpSheet"><div id="kpDisp"></div><div id="kpGrid"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div class="fn">⌫</div><div>0</div><div class="ok">OK</div></div></div>
+
 <!-- ================= FAUX ÉCRAN D'ACCUEIL ================= -->
 <div id="home"><div class="msg" id="homeMsg">Ajoute ta capture d’écran d’accueil dans les réglages<br>(touche 3 fois le haut de l’écran)</div></div>
 
@@ -371,14 +385,12 @@ html,body{height:var(--vh,100%);overflow:hidden;background:#f3f3f1;font-family:"
   <div class="grp" id="sTrig">
    <div class="row tap" data-v="facedown"><div class="lb"><i style="background:#ff9f0a">⟲</i><span>Face cachée → retournée<small>Il retourne le téléphone</small></span></div><span class="chk">✓</span></div>
    <div class="row tap" data-v="visible"><div class="lb"><i style="background:#5e5ce6">🔒</i><span>Verrouiller / rouvrir<small>Il déverrouille lui-même</small></span></div><span class="chk">✓</span></div>
-   <div class="row tap" data-v="tap"><div class="lb"><i style="background:#30b0c7">☝</i><span>Prochain toucher<small>« Touche la carte »</small></span></div><span class="chk">✓</span></div>
-   <div class="row tap" data-v="pull"><div class="lb"><i style="background:#34c759">↓</i><span>Tirer pour actualiser</span></div><span class="chk">✓</span></div>
-   <div class="row tap" data-v="rub"><div class="lb"><i style="background:#ff375f">≋</i><span>Frotter la carte</span></div><span class="chk">✓</span></div>
+   <div class="row tap" data-v="pull"><div class="lb"><i style="background:#34c759">↓</i><span>Tirer pour actualiser<small>Glisser vers le bas sur Récompenses</small></span></div><span class="chk">✓</span></div>
   </div>
   <div class="grp" style="margin-top:10px">
-   <div class="row"><div class="lb"><i style="background:#8e8e93">◎</i><span>Capteurs<small>Requis pour « face cachée »</small></span></div><span class="btn" id="sPerm">Autoriser</span></div>
+   <div class="row"><div class="lb"><i style="background:#8e8e93">◎</i><span>Capteurs<small id="sSens">Requis pour « face cachée »</small></span></div><span class="btn" id="sPerm">Autoriser</span></div>
   </div>
-  <div class="hint">L’animation ne joue que sur l’écran Récompenses. Secours toujours actif : double-toucher la carte verte.</div>
+  <div class="hint">Pour entrer le nombre : touche « Menu Récompenses » → clavier → OK. L’animation ne joue que sur l’écran Récompenses. Secours toujours actif : double-toucher la carte verte.</div>
 
   <div class="cap">Compte</div>
   <div class="grp">
@@ -390,9 +402,9 @@ html,body{height:var(--vh,100%);overflow:hidden;background:#f3f3f1;font-family:"
 
   <div class="cap">Saisie secrète</div>
   <div class="grp">
-   <div class="row tap" id="sZones"><div class="lb"><i style="background:#0a84ff">⌨</i><span>Configurer les touches<small>Chiffres, +1 / +10, Effacer, OK</small></span></div><span class="chev">›</span></div>
+   <div class="row tap" id="sZones"><div class="lb"><i style="background:#0a84ff">⌨</i><span>Clavier du faux écran d’accueil<small>Placer 0-9, Effacer et OK sur les icônes</small></span></div><span class="chev">›</span></div>
   </div>
-  <div class="hint">Mode BOUTON : les touches +1 et +10 sont des bandes invisibles au bord gauche de l’écran, vis-à-vis des boutons de volume. Ton pouce touche l’écran juste à côté des boutons.</div>
+  <div class="hint">Mode Predict : OK valide le nombre et ouvre l’app. Mets-le sur l’icône Starbucks.</div>
 
   <div class="cap">Menu et calories</div>
   <div class="grp">
@@ -400,6 +412,13 @@ html,body{height:var(--vh,100%);overflow:hidden;background:#f3f3f1;font-family:"
    <div class="row col"><div class="lb"><i style="background:#bf5af2">👁</i><span>Peek de l’item choisi</span></div>
     <div class="sg" id="sPeek"><button data-v="discret">Discret</button><button data-v="card">Récemment consulté</button><button data-v="off">Aucun</button></div></div>
   </div>
+  <div class="cap">Lumen Duo (relais)</div>
+  <div class="grp">
+   <div class="row"><div class="lb"><i style="background:#ff9f0a">⇢</i><span>Envoyer l’item choisi</span></div><label class="sw"><input type="checkbox" id="sLum"><span></span></label></div>
+   <div class="row col"><div class="lb"><i style="background:#64d2ff">🔗</i><span>URL d’envoi du relais</span></div><input type="text" id="sLumUrl" style="width:100%;text-align:left;color:#007aff;font-size:14px" placeholder="https://relais…workers.dev/…" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+   <div class="row tap" id="sLumTest"><div class="lb"><i style="background:#8e8e93">✓</i><span>Envoyer un test<small id="sLumSt">Envoie « Test Étoiles »</small></span></div><span class="chev">›</span></div>
+  </div>
+  <div class="hint">L’app envoie un POST JSON : { "text": item, "item", "categorie", "calories", "app": "etoiles" }. Utilise un canal séparé de Notagram.</div>
   <div class="cap">Contenu du menu</div>
   <div class="grp"><textarea id="sMenu" spellcheck="false"></textarea></div>
   <div class="hint">Une ligne par catégorie : « Catégorie : item, item ». Une * devant un item = NOUVEAU. « Nourriture » = sans formats.</div>
@@ -427,7 +446,7 @@ html,body{height:var(--vh,100%);overflow:hidden;background:#f3f3f1;font-family:"
 <div id="editor">
  <div id="edBoxes"></div>
  <div id="edBar">
-  <div class="r"><select id="edScr"><option value="home">Faux écran d’accueil</option><option value="accueil">App : Accueil</option><option value="rec">App : Récompenses</option><option value="menu">App : Menu</option></select></div>
+  <div class="r"><b style="font-size:15px">Clavier · faux écran d’accueil</b></div>
   <div class="r r2"><span class="b" id="edMove">⇅ Barre</span><span class="b" id="edAll">Tout on/off</span><span class="b" id="edReset">Défaut</span><span class="sp"></span><span class="b p" id="edDone">Enregistrer</span></div>
   <div class="t">Glisse pour déplacer · rond bleu = taille · double-toucher = activer/désactiver (rouge = inactive)</div>
  </div>
@@ -453,9 +472,10 @@ Boissons froides : Latte glacé, Cold brew, Caramel macchiato glacé, Latte avoi
 Frappuccino : Frappuccino Caramel, Frappuccino Moka, Frappuccino Crème vanille, Frappuccino Fraises et crème
 Thés : Chai latte, Matcha latte, London Fog, Thé vert
 Nourriture : Croissant au beurre, Muffin aux bleuets, Sandwich œuf bacon gouda, Biscuit aux brisures de chocolat, Gâteau-pop`;
-const DEF={mode:'predict',trig:'facedown',name:'Michael',base:29,exp:18,expD:'1 juin',bar:true,cal:250,peek:'discret',menu:MENU_DEF};
+const DEF={mode:'predict',trig:'facedown',name:'Michael',base:29,exp:18,expD:'1 juin',bar:true,cal:250,peek:'discret',menu:MENU_DEF,lum:false,lumUrl:''};
 let S={...DEF};
 try{Object.assign(S,JSON.parse(localStorage.getItem('sbx_set')||'{}'))}catch(e){}
+if(!['facedown','visible','pull'].includes(S.trig))S.trig='facedown';
 const save=()=>{try{localStorage.setItem('sbx_set',JSON.stringify(S))}catch(e){}};
 
 /* ---------- stockage d'images (IndexedDB) ---------- */
@@ -534,6 +554,7 @@ function calFor(k,s){const c=calLive!=null?calLive:+S.cal;return k==='food'?c:[M
 function openItem(cat,name){
  const k=kind(cat,name); curSize=1;
  lastItem={cat,name}; renderPeek();
+ if(S.lum)relay({text:name,item:name,categorie:cat,calories:+S.cal});
  $('#iPic').innerHTML=itemPic(cat,name,190,true);
  $('#iName').textContent=name;
  $('#iDesc').textContent=DESC[k];
@@ -575,22 +596,21 @@ function arm(n){armed=n;armedAt=Date.now();markArmed(true);faceDownSeen=false}
 
 /* ---------- claviers invisibles configurables ---------- */
 const GK=['1','2','3','4','5','6','7','8','9','C','0','OK'];
-const KEYS=['P1','P10',...GK];
-const LBL={C:'Effacer',OK:'OK',P1:'+1',P10:'+10'};
-const edge=(on=true)=>({P1:{x:0,y:20,w:5,h:7,on},P10:{x:0,y:28.5,w:5,h:7,on}});
+const KEYS=GK;
+const LBL={C:'Effacer',OK:'OK'};
 function gridZones(x0,y0,x1,y1,on=true){
  const w=(x1-x0)/3,h=(y1-y0)/4,o={};
- GK.forEach((k,i)=>{o[k]={x:x0+(i%3)*w,y:y0+Math.floor(i/3)*h,w,h,on}});return {...edge(on),...o};
+ GK.forEach((k,i)=>{o[k]={x:x0+(i%3)*w,y:y0+Math.floor(i/3)*h,w,h,on}});return o;
 }
 function homeZones(){
  const COLX=[14.6,38.1,61.9,85.4],ROWY=[14.6,25.4,36.3,47.1,57.9,68.7,92.3],W=18.6,H=8.6;
  const at=(r,c)=>({x:COLX[c-1]-W/2,y:ROWY[r-1]-H/2,w:W,h:H,on:true});
  return {'1':at(3,1),'2':at(3,2),'3':at(3,3),'4':at(4,1),'5':at(4,2),'6':at(4,3),'7':at(5,1),'8':at(5,2),'9':at(5,3),'0':at(6,2),
-  C:{x:5.5,y:10,w:41.5,h:20.5,on:true},OK:at(4,4),...edge(true)};
+  C:{x:5.5,y:10,w:41.5,h:20.5,on:true},OK:at(4,4)};
 }
-const ZDEF=()=>({home:homeZones(),accueil:gridZones(2,36,98,65),rec:gridZones(4,26,96,51),menu:gridZones(2,30,98,85,false)});
+const ZDEF=()=>({home:homeZones()});
 let Z=ZDEF();
-try{const z=JSON.parse(localStorage.getItem('sbx_zones')||'null');if(z)for(const k in Z)if(z[k])Z[k]={...Z[k],...z[k]}}catch(e){}
+try{const z=JSON.parse(localStorage.getItem('sbx_zones')||'null');if(z&&z.home)for(const k of KEYS)if(z.home[k])Z.home[k]=z.home[k]}catch(e){}
 const saveZ=()=>{try{localStorage.setItem('sbx_zones',JSON.stringify(Z))}catch(e){}};
 function curScreen(){
  if($('#home').classList.contains('on'))return 'home';
@@ -608,18 +628,15 @@ function pressFx(z){
 }
 function keyPress(scr,k,z){
  if(k==='C'){buf=0;typed=false;return}
- if(k==='P1'||k==='P10'){buf+=k==='P1'?1:10;typed=true;return}
  if(k!=='OK'){buf=buf*10+(+k);typed=true;return}
  const n=typed?buf:null;buf=0;typed=false;
  if(scr==='home'){launch(z,n);return}
- if(scr==='menu'){if(n!=null)calLive=n;return}
- if(n>0)arm(n);
+ 
 }
 // un seul écouteur (phase de capture) : déclencheur « prochain toucher », puis claviers
 document.addEventListener('click',e=>{
  if($('#set').classList.contains('on')||$('#editor').classList.contains('on'))return;
- if(S.trig==='tap'&&armed&&Date.now()-armedAt>500&&cur==='scrRec'&&curScreen()==='rec'){e.stopPropagation();e.preventDefault();fire();return}
- const scr=curScreen();if(!scr)return;
+ const scr=curScreen();if(scr!=='home')return;
  const hit=zoneAt(scr,e.clientX,e.clientY);if(!hit)return;
  e.stopPropagation();e.preventDefault();
  if(scr==='home')pressFx(hit[1]);
@@ -629,7 +646,7 @@ document.addEventListener('click',e=>{
 /* ---------- éditeur de zones ---------- */
 let edScr='home';
 function edShow(scr){
- edScr=scr;$('#edScr').value=scr;
+ edScr=scr;
  if(scr==='home'){$('#home').classList.add('on')}
  else{$('#home').classList.remove('on');show({accueil:'scrAccueil',rec:'scrRec',menu:'scrMenu'}[scr]);$('.scr.on').scrollTop=0}
  const box=$('#edBoxes');box.innerHTML='';
@@ -659,7 +676,6 @@ function edShow(scr){
 }
 function openEditor(){$('#set').classList.remove('on');$('#editor').classList.add('on');edShow(edScr)}
 $('#sZones').addEventListener('click',()=>{readSet();renderMenu();openEditor()});
-$('#edScr').addEventListener('change',e=>edShow(e.target.value));
 $('#edMove').addEventListener('click',()=>$('#edBar').classList.toggle('top'));
 $('#edAll').addEventListener('click',()=>{const zs=Z[edScr],on=!KEYS.every(k=>zs[k].on);KEYS.forEach(k=>zs[k].on=on);saveZ();edShow(edScr)});
 $('#edReset').addEventListener('click',()=>{Z[edScr]=ZDEF()[edScr];saveZ();edShow(edScr)});
@@ -716,33 +732,62 @@ $('#bigCard').addEventListener('click',()=>{const t=Date.now();if(t-lastCardTap<
 document.addEventListener('visibilitychange',()=>{
  if(document.visibilityState==='visible'){fitH();greet();if(S.trig==='visible'&&armed)setTimeout(fire,700)}
 });
-let faceDownSeen=false;
-window.addEventListener('deviceorientation',e=>{
- if(S.trig!=='facedown'||!armed||e.beta==null)return;
- const b=Math.abs(e.beta), g=Math.abs(e.gamma||0);
- if(b>140&&g<40)faceDownSeen=true;
- else if(faceDownSeen&&b<75&&cur==='scrRec'){faceDownSeen=false;setTimeout(fire,350)}
+let faceDownSeen=false,upSign=0,sensOK=false;
+function sensSeen(){if(!sensOK){sensOK=true;const e=$('#sSens');if(e)e.textContent='Actifs ✓ (données reçues)'}}
+function faceState(down){
+ if(S.trig!=='facedown'||!armed)return;
+ if(down)faceDownSeen=true;
+ else if(faceDownSeen&&cur==='scrRec'&&!$('#home').classList.contains('on')){faceDownSeen=false;setTimeout(fire,350)}
+}
+addEventListener('deviceorientation',e=>{
+ if(e.beta==null)return;sensSeen();
+ const b=Math.abs(e.beta);
+ if(b>125)faceState(true); else if(b<70)faceState(false);
 });
-$('#sPerm').addEventListener('click',async()=>{
- try{
-  if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){
-   const r=await DeviceOrientationEvent.requestPermission();
-   $('#sPerm').textContent=r==='granted'?'Autorisé ✓':'Refusé';
-  }else $('#sPerm').textContent='Autorisé ✓';
- }catch(e){$('#sPerm').textContent='Erreur'}
+addEventListener('devicemotion',e=>{
+ const g=e.accelerationIncludingGravity;if(!g||g.z==null)return;sensSeen();
+ const z=g.z;
+ if(!upSign&&Math.abs(z)>4&&!faceDownSeen)upSign=Math.sign(z);   // sens « écran vers le haut » appris à l'armement
+ if(!upSign)return;
+ if(Math.sign(z)===-upSign&&Math.abs(z)>7)faceState(true);
+ else if(Math.sign(z)===upSign&&Math.abs(z)>3)faceState(false);
 });
-(()=>{const sc=$('#scrRec');let y0=null,dy=0;
- sc.addEventListener('touchstart',e=>{y0=sc.scrollTop<=0?e.touches[0].clientY:null;dy=0},{passive:true});
- sc.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;$('#ptr').style.opacity=Math.min(1,dy/90)},{passive:true});
- sc.addEventListener('touchend',()=>{
-  if(y0!=null&&dy>90){$('#ptr').style.opacity=1;setTimeout(()=>{$('#ptr').style.opacity=0;if(S.trig==='pull')fire()},900)}
-  else $('#ptr').style.opacity=0; y0=null;
- });
-})();
-['#bigCard'].forEach(sel=>{const el=$(sel);let lx=null,dir=0,n=0,t0=0;
- el.addEventListener('touchstart',e=>{lx=e.touches[0].clientX;dir=0;n=0;t0=Date.now()},{passive:true});
- el.addEventListener('touchmove',e=>{const x=e.touches[0].clientX,d=Math.sign(x-lx);if(Math.abs(x-lx)>12){if(d&&d!==dir){n++;dir=d}lx=x}
-  if(S.trig==='rub'&&armed&&n>=5&&Date.now()-t0<2500){n=0;fire()}},{passive:true});
+async function askSensors(){
+ const ask=async C=>{try{if(C&&typeof C.requestPermission==='function')return await C.requestPermission();return 'granted'}catch(e){return 'error'}};
+ const a=await ask(window.DeviceOrientationEvent),b=await ask(window.DeviceMotionEvent);
+ const ok=a==='granted'||b==='granted';
+ $('#sPerm').textContent=ok?'Autorisé ✓':'Refusé';
+ return ok;
+}
+$('#sPerm').addEventListener('click',askSensors);
+
+/* ---------- clavier « Menu Récompenses » ---------- */
+let kp='';
+const kpUpd=()=>{$('#kpDisp').textContent=kp};
+function kpOpen(){kp='';kpUpd();$('#kpSheet').classList.add('on');$('#kpVeil').classList.add('on')}
+function kpClose(){$('#kpSheet').classList.remove('on');$('#kpVeil').classList.remove('on')}
+$('#mrH').addEventListener('click',kpOpen);
+$('#kpVeil').addEventListener('click',kpClose);
+$$('#kpGrid div').forEach(k=>k.addEventListener('click',()=>{
+ const t=k.textContent;
+ if(t==='⌫')kp=kp.slice(0,-1);
+ else if(t==='OK'){const n=parseInt(kp)||0;kpClose();if(n>0){arm(n);upSign=0;if(S.trig==='facedown'&&!sensOK)askSensors()}return}
+ else if(kp.length<4)kp+=t;
+ kpUpd();
+}));
+
+/* ---------- Lumen Duo : envoi au relais ---------- */
+async function relay(data){
+ const url=(S.lumUrl||'').trim();if(!url)return false;
+ const body=JSON.stringify({...data,app:'etoiles',ts:Date.now()});
+ try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body});return r.ok}
+ catch(e){try{await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body});return true}catch(e2){return false}}
+}
+$('#sLumTest').addEventListener('click',async()=>{
+ S.lumUrl=$('#sLumUrl').value.trim();save();
+ $('#sLumSt').textContent='Envoi…';
+ const ok=await relay({text:'Test Étoiles',item:'Test Étoiles',categorie:'',calories:+S.cal});
+ $('#sLumSt').textContent=ok?'Envoyé ✓ — vérifie le Lumen':'Échec — vérifie l’URL';
 });
 
 /* ---------- faux écran d'accueil ---------- */
@@ -802,17 +847,19 @@ function fillSet(){
  segSet('sMode',S.mode);segSet('sTrig',S.trig);segSet('sPeek',S.peek);
  $('#sName').value=S.name;$('#sBase').value=S.base;$('#sExp').value=S.exp;$('#sExpD').value=S.expD;
  $('#sBar').checked=S.bar;$('#sCal').value=S.cal;$('#sMenu').value=S.menu;fillPh();
+ $('#sLum').checked=!!S.lum;$('#sLumUrl').value=S.lumUrl||'';
 }
 function readSet(){
  S.mode=segGet('sMode')||'predict';S.trig=segGet('sTrig')||'facedown';S.peek=segGet('sPeek')||'discret';
  S.name=$('#sName').value.trim()||'Michael';
  S.base=Math.max(0,parseInt($('#sBase').value)||0);S.exp=Math.max(0,parseInt($('#sExp').value)||0);
  S.expD=$('#sExpD').value.trim()||'1 juin';S.cal=Math.max(0,parseInt($('#sCal').value)||0);
- S.menu=$('#sMenu').value.trim()||MENU_DEF;save();
+ S.menu=$('#sMenu').value.trim()||MENU_DEF;
+ S.lum=$('#sLum').checked;S.lumUrl=$('#sLumUrl').value.trim();save();
 }
 function openSet(){fillSet();$('#set').classList.add('on');$('#set .sbody').scrollTop=0}
 function closeSet(){$('#set').classList.remove('on');$$('#set input').forEach(i=>i.blur())}
-$('#sGo').addEventListener('click',()=>{readSet();closeSet();start()});
+$('#sGo').addEventListener('click',()=>{readSet();if(S.trig==='facedown')askSensors();closeSet();start()});
 $('#sClose').addEventListener('click',()=>{readSet();closeSet();greet();renderMenu();renderPeek();if(!armed)setBal(bal)});
 $('#sMenu').addEventListener('change',()=>{S.menu=$('#sMenu').value.trim()||MENU_DEF;fillPh()});
 $('#profileBtn').addEventListener('click',openSet);
