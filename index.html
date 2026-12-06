@@ -419,13 +419,6 @@ html,body{height:var(--vh,100%);overflow:hidden;background:#f3f3f1;font-family:"
    <div class="row col"><div class="lb"><i style="background:#bf5af2">👁</i><span>Peek de l’item choisi</span></div>
     <div class="sg" id="sPeek"><button data-v="discret">Discret</button><button data-v="card">Récemment consulté</button><button data-v="off">Aucun</button></div></div>
   </div>
-  <div class="cap">Goo · envoi du peek</div>
-  <div class="grp">
-   <div class="row"><div class="lb"><i style="background:#ff9f0a">⇢</i><span>Envoyer l’item choisi à Goo</span></div><label class="sw"><input type="checkbox" id="sLum"><span></span></label></div>
-   <div class="row"><div class="lb"><i style="background:#64d2ff">#</i><span>Numéro d’utilisateur<small id="sGooUrl">11q.co/api/thump/…</small></span></div><input type="text" id="sGooId" inputmode="numeric" placeholder="XX" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:30%;color:#007aff"></div>
-   <div class="row tap" id="sLumTest"><div class="lb"><i style="background:#8e8e93">✓</i><span>Envoyer un test<small id="sLumSt">Envoie le mot « Cappuccino »</small></span></div><span class="chev">›</span></div>
-  </div>
-  <div class="hint">Le mot envoyé = le nom de l’item que le spectateur ouvre dans le menu (champ « query » de l’API Goo).</div>
   <div class="cap">Contenu du menu</div>
   <div class="grp"><textarea id="sMenu" spellcheck="false"></textarea></div>
   <div class="hint">Une ligne par catégorie : « Catégorie : item, item ». Une * devant un item = NOUVEAU. « Nourriture » = sans formats.</div>
@@ -479,7 +472,7 @@ Boissons froides : Latte glacé, Cold brew, Caramel macchiato glacé, Latte avoi
 Frappuccino : Frappuccino Caramel, Frappuccino Moka, Frappuccino Crème vanille, Frappuccino Fraises et crème
 Thés : Chai latte, Matcha latte, London Fog, Thé vert
 Nourriture : Croissant au beurre, Muffin aux bleuets, Sandwich œuf bacon gouda, Biscuit aux brisures de chocolat, Gâteau-pop`;
-const DEF={mode:'predict',trig:'facedown',name:'Michael',base:29,exp:18,expD:'1 juin',bar:true,cal:250,peek:'discret',menu:MENU_DEF,lum:false,gooId:''};
+const DEF={mode:'predict',trig:'facedown',name:'Michael',base:29,exp:18,expD:'1 juin',bar:true,cal:250,peek:'discret',menu:MENU_DEF};
 let S={...DEF};
 try{Object.assign(S,JSON.parse(localStorage.getItem('sbx_set')||'{}'))}catch(e){}
 if(!['facedown','visible','pull'].includes(S.trig))S.trig='facedown';
@@ -561,7 +554,6 @@ function calFor(k,s){const c=calLive!=null?calLive:+S.cal;return k==='food'?c:[M
 function openItem(cat,name){
  const k=kind(cat,name); curSize=1;
  lastItem={cat,name}; renderPeek();
- if(S.lum)relay(name);
  $('#iPic').innerHTML=itemPic(cat,name,190,true);
  $('#iName').textContent=name;
  $('#iDesc').textContent=DESC[k];
@@ -783,35 +775,6 @@ $$('#kpGrid div').forEach(k=>k.addEventListener('click',()=>{
  kpUpd();
 }));
 
-/* ---------- Goo : envoi du mot (11q.co/api/thump/XX) ---------- */
-const gooUrl=id=>'https://11q.co/api/thump/'+encodeURIComponent((id||'').trim());
-async function relay(word){
- const id=(S.gooId||'').trim();if(!id)return false;
- const url=gooUrl(id);
- // 1) format officiel : JSON { query, source }
- try{
-  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:word,source:'remote'})});
-  if(r.ok)return true;
- }catch(e){}
- // 2) secours si le navigateur bloque le JSON (CORS) : formulaire simple
- try{
-  await fetch(url,{method:'POST',mode:'no-cors',body:new URLSearchParams({query:word,source:'remote'})});
-  return 'sent';
- }catch(e){return false}
-}
-async function lastGoo(){
- try{const r=await fetch('https://11q.co/api/last/'+encodeURIComponent((S.gooId||'').trim()));return await r.text()}catch(e){return null}
-}
-const updGooUrl=()=>{const v=$('#sGooId').value.trim();$('#sGooUrl').textContent='11q.co/api/thump/'+(v||'…')};
-$('#sGooId').addEventListener('input',updGooUrl);
-$('#sLumTest').addEventListener('click',async()=>{
- readSet();$('#sLumSt').textContent='Envoi…';
- const r=await relay('Cappuccino');
- if(!r){$('#sLumSt').textContent='Échec — vérifie le numéro et le réseau';return}
- const last=await lastGoo();
- $('#sLumSt').textContent=last&&/cappuccino/i.test(last)?'Confirmé ✓ — Goo a reçu « Cappuccino »':'Envoyé — vérifie dans Goo';
-});
-
 /* ---------- faux écran d'accueil ---------- */
 function launch(z,n){
  bal=n!=null?n:+S.base;
@@ -871,7 +834,7 @@ function fillSet(){
  segSet('sMode',S.mode);segSet('sTrig',S.trig);segSet('sPeek',S.peek);
  $('#sName').value=S.name;$('#sBase').value=S.base;$('#sExp').value=S.exp;$('#sExpD').value=S.expD;
  $('#sBar').checked=S.bar;$('#sCal').value=S.cal;$('#sMenu').value=S.menu;fillPh();
- $('#sLum').checked=!!S.lum;$('#sGooId').value=S.gooId||'';updGooUrl();
+ 
 }
 function readSet(){
  S.mode=segGet('sMode')||'predict';S.trig=segGet('sTrig')||'facedown';S.peek=segGet('sPeek')||'discret';
@@ -879,7 +842,7 @@ function readSet(){
  S.base=Math.max(0,parseInt($('#sBase').value)||0);S.exp=Math.max(0,parseInt($('#sExp').value)||0);
  S.expD=$('#sExpD').value.trim()||'1 juin';S.cal=Math.max(0,parseInt($('#sCal').value)||0);
  S.menu=$('#sMenu').value.trim()||MENU_DEF;
- S.lum=$('#sLum').checked;S.gooId=$('#sGooId').value.trim();save();
+ save();
 }
 function openSet(){fillSet();$('#set').classList.add('on');$('#set .sbody').scrollTop=0;$('#sWarn').classList.remove('on');updGo()}
 function closeSet(){$('#set').classList.remove('on');$$('#set input').forEach(i=>i.blur())}
