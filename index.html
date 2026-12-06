@@ -11,11 +11,12 @@
 <title>Starbucks</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-html,body{height:100%;overflow:hidden;background:#000;font-family:"Avenir Next","SF Pro Text",-apple-system,Helvetica,Arial,sans-serif;color:#1e1e1e}
+html,body{height:var(--vh,100%);overflow:hidden;background:#f3f3f1;font-family:"Avenir Next","SF Pro Text",-apple-system,Helvetica,Arial,sans-serif;color:#1e1e1e}
 :root{--g:#296242;--gd:#23553c;--gold:#8a6f3c;--g2:#398248;--top:env(safe-area-inset-top,44px);--bot:env(safe-area-inset-bottom,20px)}
 
 /* ---------- APP ---------- */
-#app{position:fixed;inset:0;background:#f9f7f3;overflow:hidden;transform-origin:50% 50%}
+#app,#home,#set,#editor{position:fixed;top:0;left:0;width:100%;height:var(--vh,100%)}
+#app{background:#f9f7f3;overflow:hidden;transform-origin:50% 50%}
 .scr{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:var(--top);padding-bottom:140px;display:none}
 .scr.on{display:block}
 #scrAccueil{background:#f3f3f1}
@@ -113,14 +114,14 @@ html,body{height:100%;overflow:hidden;background:#000;font-family:"Avenir Next",
 @keyframes pl{30%{box-shadow:0 0 0 4px rgba(217,182,94,.75),0 0 30px rgba(217,182,94,.55)}100%{box-shadow:0 2px 4px rgba(0,0,0,.18)}}
 
 /* ---------- FAUX ÉCRAN D'ACCUEIL ---------- */
-#home{position:fixed;inset:0;background:#2a1a0c center/100% 100% no-repeat;z-index:20;display:none}
+#home{background:#2a1a0c center/100% 100% no-repeat;z-index:20;display:none}
 #home.on{display:block}
 #home .msg{position:absolute;left:30px;right:30px;top:40%;color:#fff;text-align:center;font-size:15px;line-height:1.5;opacity:.85}
 .press{position:absolute;border-radius:22%;background:rgba(0,0,0,.28);pointer-events:none;opacity:0;transition:opacity .18s}
 .press.on{opacity:1;transition:none}
 
 /* ---------- RÉGLAGES ---------- */
-#set{position:fixed;inset:0;background:#f2f2f7;z-index:100;overflow-y:auto;padding:calc(var(--top) + 10px) 0 60px;display:none;font-family:-apple-system,Helvetica,sans-serif}
+#set{background:#f2f2f7;z-index:100;overflow-y:auto;padding:calc(var(--top) + 10px) 0 60px;display:none;font-family:-apple-system,Helvetica,sans-serif}
 #set.on{display:block}
 #set h2{font-size:30px;font-weight:700;padding:6px 18px 4px}
 #set .hint{font-size:13px;color:#6d6d72;padding:4px 18px 8px;line-height:1.4}
@@ -133,6 +134,59 @@ html,body{height:100%;overflow:hidden;background:#000;font-family:"Avenir Next",
 #set .go{background:var(--g2);color:#fff;border-radius:14px;text-align:center;padding:15px;font-weight:700;font-size:17px;margin:4px 14px 12px}
 #set .cap{font-size:13px;color:#6d6d72;padding:0 18px;text-transform:uppercase;letter-spacing:.3px;margin-top:6px}
 #set .ok{color:#34c759;font-size:14px}
+#set textarea{width:100%;min-height:190px;border:0;font-size:14px;line-height:1.45;padding:12px 14px;font-family:inherit;resize:vertical;-webkit-user-select:text;user-select:text}
+#set .wide{display:block;padding:12px 14px;color:#007aff;font-size:16px;border-bottom:1px solid #e5e5ea}
+#set .wide:last-child{border-bottom:0}
+
+/* peek */
+.peekD{position:absolute;left:16px;bottom:3px;font-size:9.5px;color:rgba(255,255,255,.2);font-weight:500;white-space:nowrap}
+#peekCard{display:none}
+.recentC{background:#fff;margin:0 8px 8px;border-radius:5px;box-shadow:0 1px 3px rgba(0,0,0,.14);padding:14px 16px;display:flex;gap:14px;align-items:center}
+.recentC b{font-size:16px;display:block}
+.recentC span{font-size:13.5px;color:#666}
+
+/* Menu */
+#scrMenu{background:#fff}
+.mTitle{font-size:34px;font-weight:700;letter-spacing:-.4px;padding:30px 16px 0}
+.mTabs{display:flex;gap:26px;padding:18px 16px 0;border-bottom:1px solid #e3e3e3;font-size:15px;font-weight:600;color:#666}
+.mTabs div{padding-bottom:12px}
+.mTabs .act{color:#1e1e1e;border-bottom:3px solid var(--g)}
+.mSearch{margin:16px 16px 4px;background:#f2f0eb;border-radius:22px;padding:11px 16px;color:#777;font-size:15px;display:flex;gap:9px;align-items:center}
+.mCat{font-size:20px;font-weight:700;padding:26px 16px 6px}
+.mCat small{display:block;font-size:13px;font-weight:500;color:#6b6b6b;margin-top:3px}
+.mIt{display:flex;align-items:center;gap:16px;padding:9px 16px}
+.mIt .pic{width:70px;height:70px;border-radius:50%;background:#eef3ef;display:flex;align-items:center;justify-content:center;flex:none}
+.mIt .nm{font-size:16px;font-weight:500;flex:1}
+.mIt .nw{font-size:10.5px;font-weight:700;color:#fff;background:#1f3b2b;border-radius:10px;padding:3px 8px;margin-left:6px;vertical-align:2px}
+
+/* Fiche produit */
+#scrItem{background:#fff;padding-bottom:120px}
+.iHero{background:#1f3b2b;height:calc(var(--top) + 300px);margin-top:calc(-1 * var(--top));display:flex;align-items:flex-end;justify-content:center;position:relative;padding-bottom:22px}
+.iBack{position:absolute;left:14px;top:calc(var(--top) + 8px);width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center}
+.iName{font-size:26px;font-weight:700;padding:22px 16px 4px;line-height:1.2}
+.iCal{font-size:15px;color:#444;padding:2px 16px}
+.iCal b{color:#1e1e1e}
+.iSec{font-size:17px;font-weight:700;padding:26px 16px 12px}
+.sizes{display:flex;gap:14px;padding:0 16px}
+.sizes div{flex:1;text-align:center;border:1.5px solid #ddd;border-radius:12px;padding:12px 4px;font-size:13px;color:#555}
+.sizes div b{display:block;font-size:15px;color:#1e1e1e;margin-bottom:2px}
+.sizes .on{border-color:var(--g);background:#eef6f1}
+.iDesc{font-size:14.5px;line-height:1.5;color:#444;padding:20px 16px 0}
+.iAdd{position:absolute;left:16px;right:16px;bottom:calc(var(--bot) + 4px);background:var(--g2);color:#fff;text-align:center;font-weight:700;font-size:17px;border-radius:30px;padding:15px;z-index:6}
+
+/* Éditeur de zones */
+#editor{z-index:300;display:none;touch-action:none}
+#editor.on{display:block}
+.zb{position:absolute;border:2px dashed #0a84ff;background:rgba(10,132,255,.28);border-radius:8px;color:#fff;font:700 15px -apple-system,sans-serif;display:flex;align-items:center;justify-content:center;text-shadow:0 1px 3px #000;touch-action:none}
+.zb.off{border-color:#ff453a;background:rgba(255,69,58,.12);opacity:.55}
+.zb .h{position:absolute;right:-8px;bottom:-8px;width:22px;height:22px;border-radius:50%;background:#0a84ff;border:2px solid #fff}
+#edBar{position:absolute;left:8px;right:8px;bottom:calc(var(--bot) + 6px);background:rgba(28,28,30,.94);border-radius:16px;padding:10px;color:#fff;font:14px -apple-system,sans-serif;z-index:5}
+#edBar.top{bottom:auto;top:calc(var(--top) + 4px)}
+#edBar .r{display:flex;gap:6px;align-items:center}
+#edBar select{flex:1;font-size:15px;padding:7px;border-radius:9px;border:0}
+#edBar .b{background:#3a3a3c;border-radius:9px;padding:8px 10px;white-space:nowrap}
+#edBar .b.p{background:#0a84ff}
+#edBar .t{font-size:12px;color:#bbb;margin-top:7px;line-height:1.35}
 </style>
 </head>
 <body>
@@ -167,6 +221,12 @@ html,body{height:100%;overflow:hidden;background:#000;font-family:"Avenir Next",
    <div class="num"><span data-bal>29</span>★</div>
    <div class="stat">STATUT<br>VERT</div>
    <svg class="chev" width="12" height="20" viewBox="0 0 12 20"><path d="M2 2l8 8-8 8" fill="none" stroke="#fff" stroke-width="2"/></svg>
+   <div class="peekD" id="peekD"></div>
+  </div>
+
+  <div id="peekCard">
+   <div class="sec">RÉCEMMENT CONSULTÉ</div>
+   <div class="recentC"><div id="peekPic"></div><div><b id="peekName"></b><span id="peekSub"></span></div></div>
   </div>
 
   <div class="sec">COMMENÇONS</div>
@@ -221,6 +281,24 @@ html,body{height:100%;overflow:hidden;background:#000;font-family:"Avenir Next",
   <div id="rList"></div>
  </section>
 
+ <!-- MENU -->
+ <section id="scrMenu" class="scr">
+  <div class="mTitle">Commander</div>
+  <div class="mTabs"><div class="act">Menu</div><div>Récents</div><div>Favoris</div><div>Précédents</div></div>
+  <div class="mSearch"><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#777" stroke-width="1.8"/><path d="M11.2 11.2l4.3 4.3" stroke="#777" stroke-width="1.8"/></svg>Rechercher dans le menu</div>
+  <div id="menuList"></div>
+ </section>
+
+ <!-- FICHE PRODUIT -->
+ <section id="scrItem" class="scr">
+  <div class="iHero"><div class="iBack" id="iBack"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="#1e1e1e" stroke-width="2.2"/></svg></div><div id="iPic"></div></div>
+  <div class="iName" id="iName"></div>
+  <div class="iCal" id="iCal"></div>
+  <div id="iSizesWrap"><div class="iSec">Format</div><div class="sizes" id="iSizes"></div></div>
+  <div class="iDesc" id="iDesc"></div>
+  <div class="iAdd">Ajouter à la commande</div>
+ </section>
+
  <!-- RECHARGE -->
  <section id="scrReload" class="scr">
   <div class="rlTop"><svg id="rlClose" width="22" height="22" viewBox="0 0 22 22"><path d="M3 3l16 16M19 3L3 19" stroke="#222" stroke-width="2"/></svg>Ajouter de l'argent</div>
@@ -235,7 +313,7 @@ html,body{height:100%;overflow:hidden;background:#000;font-family:"Avenir Next",
  <nav id="nav">
   <div class="t on" data-t="scrAccueil"><svg width="30" height="28" viewBox="0 0 30 28"><path d="M15 1L1 13h4v14h7v-8h6v8h7V13h4L23 6.3V2h-4v1.2z" fill="#111"/></svg>Accueil</div>
   <div class="t"><svg width="28" height="28" viewBox="0 0 28 28"><g fill="none" stroke="#111" stroke-width="3"><rect x="2" y="2" width="9" height="9" rx="1.5"/><rect x="17" y="2" width="9" height="9" rx="1.5"/><rect x="2" y="17" width="9" height="9" rx="1.5"/></g><path d="M16 16h4v4h-4zM22 16h4v4h-4zM19 20h4v3h-4zM16 23h3v3h-3zM23 23h3v3h-3z" fill="#111"/></svg>Scanner</div>
-  <div class="t"><svg width="24" height="30" viewBox="0 0 24 30"><path d="M3 1h18v4h1l-2.5 24h-15L2 5h1z" fill="#111"/><circle cx="12" cy="15" r="4.3" fill="#fff"/></svg>Commander</div>
+  <div class="t" data-t="scrMenu"><svg width="24" height="30" viewBox="0 0 24 30"><path d="M3 1h18v4h1l-2.5 24h-15L2 5h1z" fill="#111"/><circle cx="12" cy="15" r="4.3" fill="#fff"/></svg>Commander</div>
   <div class="t"><svg width="30" height="28" viewBox="0 0 30 28"><path d="M2 9h26v6H2zM4 15h22v12H4z" fill="#111"/><path d="M15 9v18M15 9c-3-6-9-6-8-2 1 3 8 2 8 2zm0 0c3-6 9-6 8-2-1 3-8 2-8 2z" stroke="#fff" stroke-width="1.6" fill="none"/></svg>Cadeau</div>
   <div class="t" data-t="scrRec"><svg width="30" height="29" viewBox="0 0 30 29"><path d="M15 1l4.2 9.3 10.1 1-7.6 6.8 2.2 10L15 22.8 6.1 28.1l2.2-10L.7 11.3l10.1-1z" fill="#111"/></svg>Récompenses</div>
  </nav>
@@ -249,7 +327,7 @@ html,body{height:100%;overflow:hidden;background:#000;font-family:"Avenir Next",
 <!-- ================= RÉGLAGES ================= -->
 <div id="set">
  <h2>Réglages</h2>
- <div class="hint">Pour revenir ici : touche 3 fois rapidement tout en haut de l’écran.</div>
+ <div class="hint">Pour revenir ici : touche l’icône du compte (la tête) dans l’app, ou 3 fois tout en haut du faux écran d’accueil.</div>
 
  <div class="cap">Mode</div>
  <div class="grp">
@@ -274,14 +352,26 @@ html,body{height:100%;overflow:hidden;background:#000;font-family:"Avenir Next",
   <label>Date d’expiration<input type="text" id="sExpD"></label>
  </div>
 
+ <div class="cap">Claviers invisibles</div>
+ <div class="grp">
+  <div class="wide" id="sZones">Configurer les claviers invisibles…</div>
+ </div>
+ <div class="hint">Place chaque touche (0-9, Effacer, OK) où tu veux, écran par écran : faux écran d’accueil, Accueil, Récompenses, Menu. Sur le faux écran d’accueil, OK = valider et ouvrir l’app (mets-le sur l’icône Starbucks). Sur le Menu, OK force les calories.</div>
+
+ <div class="cap">Menu et calories</div>
+ <div class="grp">
+  <label>Calories forcées<input type="number" id="sCal" inputmode="numeric"></label>
+  <label>Peek de l’item choisi
+   <select id="sPeek"><option value="discret">Discret (sur la carte verte)</option><option value="card">« Récemment consulté »</option><option value="off">Aucun</option></select></label>
+ </div>
+ <div class="hint">Le menu : une ligne par catégorie, « Catégorie : item, item, item ». Mets * devant un item pour l’étiquette NOUVEAU. Les catégories qui contiennent « Nourriture » n’ont pas de formats.</div>
+ <div class="grp"><textarea id="sMenu"></textarea></div>
+
  <div class="cap">Faux écran d’accueil</div>
  <div class="grp">
   <div class="row"><span>Capture d’écran d’accueil</span><span class="btn" id="sHomeBtn">Choisir…</span><input type="file" id="sHome" accept="image/*"></div>
   <label>Masquer l’heure de la capture<input type="checkbox" id="sBar"></label>
-  <label>Icône Starbucks : rangée<select id="sRow"></select></label>
-  <label>Icône Starbucks : colonne<select id="sCol"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
  </div>
- <div class="hint">Rangées 1 à 6 = la grille, 7 = le dock. Clavier secret : rangée 3 = 1 2 3 · rangée 4 = 4 5 6 · rangée 5 = 7 8 9 · rangée 6 col. 2 = 0. Widget ou rangée 6 col. 1 = effacer. Toucher l’icône Starbucks = valider et ouvrir.</div>
 
  <div class="cap">Icône de l’app</div>
  <div class="grp">
@@ -291,10 +381,39 @@ html,body{height:100%;overflow:hidden;background:#000;font-family:"Avenir Next",
  <div class="go" id="sGo">Lancer</div>
 </div>
 
+<!-- ================= ÉDITEUR DE ZONES ================= -->
+<div id="editor">
+ <div id="edBoxes"></div>
+ <div id="edBar">
+  <div class="r">
+   <select id="edScr"><option value="home">Faux écran d’accueil</option><option value="accueil">App : Accueil</option><option value="rec">App : Récompenses</option><option value="menu">App : Menu</option></select>
+   <span class="b" id="edMove">⇅</span><span class="b" id="edAll">Tout on/off</span><span class="b" id="edReset">Défaut</span><span class="b p" id="edDone">OK</span>
+  </div>
+  <div class="t">Glisse une touche pour la déplacer · rond bleu = taille · double-toucher = activer / désactiver (rouge = inactive) · ⇅ = déplacer cette barre</div>
+ </div>
+</div>
+
 <script>
 (()=>{
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const DEF={mode:'predict',trig:'facedown',name:'Michael',base:29,exp:18,expD:'1 juin',bar:true,row:4,col:4};
+
+/* ---------- plein écran : hauteur réelle de l'iPhone ---------- */
+const isStandalone=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+let VH=innerHeight;
+function fitH(){
+ VH=isStandalone()?Math.max(screen.height,innerHeight):innerHeight;
+ if(isStandalone()&&innerWidth>innerHeight)VH=innerHeight;
+ document.documentElement.style.setProperty('--vh',VH+'px');
+}
+fitH();addEventListener('resize',fitH);addEventListener('orientationchange',()=>setTimeout(fitH,300));
+
+const MENU_DEF=`Nouveautés des Fêtes : *Moka menthe poivrée, *Latte caramel brûlé, *Latte biscuit au sucre, *Chocolat chaud menthe poivrée
+Boissons chaudes : Caffè Latte, Cappuccino, Caffè Americano, Caramel macchiato, Moka blanc, Latte à la vanille, Café filtre, Chocolat chaud
+Boissons froides : Latte glacé, Cold brew, Caramel macchiato glacé, Latte avoine espresso frappé, Rafraîchisseur fraise açaï
+Frappuccino : Frappuccino Caramel, Frappuccino Moka, Frappuccino Crème vanille, Frappuccino Fraises et crème
+Thés : Chai latte, Matcha latte, London Fog, Thé vert
+Nourriture : Croissant au beurre, Muffin aux bleuets, Sandwich œuf bacon gouda, Biscuit aux brisures de chocolat, Gâteau-pop`;
+const DEF={mode:'predict',trig:'facedown',name:'Michael',base:29,exp:18,expD:'1 juin',bar:true,cal:250,peek:'discret',menu:MENU_DEF};
 let S={...DEF};
 try{Object.assign(S,JSON.parse(localStorage.getItem('sbx_set')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('sbx_set',JSON.stringify(S))}catch(e){}};
@@ -305,7 +424,7 @@ const put=async(k,v)=>{const d=await idb();return new Promise(r=>{const t=d.tran
 const get=async(k)=>{const d=await idb();return new Promise(r=>{const q=d.transaction('f').objectStore('f').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)})};
 
 /* ---------- état ---------- */
-let bal=+S.base, buf=0, typed=false, armed=0, armedAt=0, busy=false;
+let bal=+S.base, buf=0, typed=false, armed=0, armedAt=0, busy=false, calLive=null, lastItem=null;
 
 /* ---------- récompenses ---------- */
 const cup=(c1,c2,glass)=>`<svg width="74" height="62" viewBox="0 0 74 62"><ellipse cx="38" cy="58" rx="30" ry="3.5" fill="#000" opacity=".08"/>${glass?`<path d="M14 6h26l-3 50H17z" fill="${c1}" opacity=".9"/><path d="M14 6h26l-1 14H15z" fill="#f4efe6"/><path d="M14 6h26l-3 50H17z" fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"/>`:`<path d="M12 12h30v38a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6z" fill="#fff" stroke="#ddd"/><path d="M14 16h26v32a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="${c1}"/><path d="M42 22c8 0 8 18 0 18" fill="none" stroke="#eee" stroke-width="4"/>`}<path d="M50 34h16l-2 20H52z" fill="#fff" stroke="#e5e5e5"/><path d="M51.5 38h13l-1.4 14h-10z" fill="${c2}"/></svg>`;
@@ -335,53 +454,171 @@ function greet(){
  $('#greet').textContent=`${g[0]} ${S.name}!${g[1]}`;
 }
 
+/* ---------- menu ---------- */
+const hash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const PAL=[['#c9a47c','#f3ebe0'],['#5a3520','#e9d8c0'],['#e8dccb','#7a4a2a'],['#b86a3b','#f6efe6'],['#d9c3a5','#3b200f'],['#a8c48a','#eef3e4'],['#e7a1a8','#fbeef0'],['#8c5a3c','#f1e2cf']];
+function kind(cat,name){const c=(cat+' '+name).toLowerCase();
+ if(/nourriture|croissant|muffin|sandwich|biscuit|gâteau|pain/.test(c))return 'food';
+ if(/frappuccino/.test(c))return 'frap';
+ if(/froid|glac|cold|rafra|frapp/.test(c))return 'cold';
+ return 'hot';}
+function itemPic(cat,name,sz){
+ const [a,b]=PAL[hash(name)%PAL.length], k=kind(cat,name);
+ let g;
+ if(k==='food')g=`<ellipse cx="40" cy="58" rx="30" ry="6" fill="#fff"/><path d="M14 52c0-16 12-26 26-26s26 10 26 26z" fill="${a}"/><path d="M22 44c6-6 30-6 36 0" stroke="${b}" stroke-width="3" fill="none"/>`;
+ else if(k==='frap')g=`<path d="M24 26h32l-4 40H28z" fill="${a}"/><path d="M22 26a18 14 0 0 1 36 0z" fill="#fff" stroke="#e6e6e6"/><path d="M42 4l-3 22" stroke="#2f7a4f" stroke-width="4"/><path d="M28 40h24" stroke="${b}" stroke-width="2" opacity=".6"/>`;
+ else if(k==='cold')g=`<path d="M23 16h34l-4 50H27z" fill="${a}" opacity=".92"/><path d="M23 16h34l-1 10H24z" fill="${b}"/><path d="M46 2l-4 30" stroke="#2f7a4f" stroke-width="4"/><path d="M23 16h34l-4 50H27z" fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"/>`;
+ else g=`<path d="M22 18h36l-4 48H26z" fill="#fff" stroke="#e3e3e3"/><rect x="20" y="12" width="40" height="7" rx="3" fill="#f4f4f4" stroke="#e3e3e3"/><path d="M25 32h30l-1.8 22H26.8z" fill="${a}"/><circle cx="40" cy="43" r="5" fill="${b}"/>`;
+ return `<svg width="${sz}" height="${sz}" viewBox="0 0 80 70">${g}</svg>`;
+}
+function parseMenu(){
+ return (S.menu||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{
+  const i=l.indexOf(':');if(i<0)return null;
+  return {cat:l.slice(0,i).trim(),items:l.slice(i+1).split(',').map(x=>x.trim()).filter(Boolean).map(x=>({nw:x.startsWith('*'),name:x.replace(/^\*/,'').trim()}))};
+ }).filter(Boolean);
+}
+function renderMenu(){
+ $('#menuList').innerHTML=parseMenu().map((c,ci)=>`<div class="mCat">${c.cat}<small>${c.items.length} article${c.items.length>1?'s':''}</small></div>`+
+  c.items.map((it,ii)=>`<div class="mIt" data-c="${ci}" data-i="${ii}"><div class="pic">${itemPic(c.cat,it.name,58)}</div><div class="nm">${it.name}${it.nw?'<span class="nw">NOUVEAU</span>':''}</div></div>`).join('')).join('');
+}
+$('#menuList').addEventListener('click',e=>{
+ const r=e.target.closest('.mIt');if(!r)return;
+ const c=parseMenu()[+r.dataset.c], it=c.items[+r.dataset.i];
+ openItem(c.cat,it.name);
+});
+const DESC={hot:'Une boisson chaude préparée à la commande, juste comme vous l’aimez.',cold:'Servie sur glace, rafraîchissante du début à la fin.',frap:'Mélangée avec de la glace et garnie de crème fouettée.',food:'Préparé chaque jour, idéal avec votre boisson préférée.'};
+let curSize=1;
+function calFor(k,s){const c=calLive!=null?calLive:+S.cal;return k==='food'?c:[Math.round(c*.72),c,Math.round(c*1.3)][s]}
+function openItem(cat,name){
+ const k=kind(cat,name); curSize=1;
+ lastItem={cat,name}; renderPeek();
+ $('#iPic').innerHTML=itemPic(cat,name,190);
+ $('#iName').textContent=name;
+ $('#iDesc').textContent=DESC[k];
+ const food=k==='food'||/nourriture/i.test(cat);
+ $('#iSizesWrap').style.display=food?'none':'block';
+ const drawSizes=()=>{
+  $('#iSizes').innerHTML=[['Court','236 ml'],['Grand','355 ml'],['Venti','473 ml']].map((s,i)=>`<div class="${i===curSize?'on':''}" data-s="${i}"><b>${s[0]}</b>${s[1]}</div>`).join('');
+  $('#iCal').innerHTML=`<b>${calFor(food?'food':k,curSize)} calories</b>${food?'':' · '+['Court','Grand','Venti'][curSize]}`;
+ };
+ drawSizes();
+ $('#iSizes').onclick=e=>{const d=e.target.closest('[data-s]');if(d){curSize=+d.dataset.s;drawSizes()}};
+ show('scrItem');$('#scrItem').scrollTop=0;
+}
+$('#iBack').addEventListener('click',()=>show('scrMenu'));
+function renderPeek(){
+ const p=S.peek;
+ $('#peekD').textContent=(p==='discret'&&lastItem)?lastItem.name:'';
+ $('#peekCard').style.display=(p==='card'&&lastItem)?'block':'none';
+ if(p==='card'&&lastItem){
+  $('#peekPic').innerHTML=itemPic(lastItem.cat,lastItem.name,48);
+  $('#peekName').textContent=lastItem.name;
+  $('#peekSub').textContent=lastItem.cat;
+ }
+}
+
 /* ---------- navigation ---------- */
+let cur='scrAccueil';
 function show(id){
+ cur=id;
  $$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
- $$('#nav .t').forEach(t=>t.classList.toggle('on',t.dataset.t===id));
- $('#nav').style.display=id==='scrReload'?'none':'flex';
+ $$('#nav .t').forEach(t=>t.classList.toggle('on',t.dataset.t===id||(id==='scrItem'&&t.dataset.t==='scrMenu')));
+ $('#nav').style.display=(id==='scrReload'||id==='scrItem')?'none':'flex';
 }
 $$('#nav .t[data-t]').forEach(t=>t.addEventListener('click',()=>show(t.dataset.t)));
 
-/* ---------- saisie secrète dans l'app ---------- */
-function markArmed(on){
- $('#balCard').classList.toggle('armed',on);
- $('#scrRec').classList.toggle('armed',on);
-}
-function addDigit(d){buf=buf*10+d;typed=true}
-function clearBuf(){buf=0;typed=false}
-function validate(){
- if(!typed||buf<=0){clearBuf();return}
- arm(buf); clearBuf();
-}
+/* ---------- armement ---------- */
+function markArmed(on){$('#balCard').classList.toggle('armed',on);$('#scrRec').classList.toggle('armed',on)}
 function arm(n){armed=n;armedAt=Date.now();markArmed(true);faceDownSeen=false}
-const KP=[[1,2,3],[4,5,6],[7,8,9],['c',0,'v']];
-function kpHit(x,y,rect){
- const c=Math.min(2,Math.floor((x-rect.left)/(rect.width/3)));
- const r=Math.min(3,Math.max(0,Math.floor((y-rect.top)/(rect.height/4))));
- const k=KP[r][c];
- if(k==='c')clearBuf(); else if(k==='v')validate(); else addDigit(k);
+
+/* ---------- claviers invisibles configurables ---------- */
+const KEYS=['1','2','3','4','5','6','7','8','9','C','0','OK'];
+const LBL={C:'Effacer',OK:'OK'};
+function gridZones(x0,y0,x1,y1,on=true){
+ const w=(x1-x0)/3,h=(y1-y0)/4,o={};
+ KEYS.forEach((k,i)=>{o[k]={x:x0+(i%3)*w,y:y0+Math.floor(i/3)*h,w,h,on}});return o;
 }
-// Accueil : les 2 cartes « Commençons »
-$('#keyAccueil').addEventListener('click',e=>{kpHit(e.clientX,e.clientY,$('#keyAccueil').getBoundingClientRect())});
-// Récompenses : la partie visible de la liste
-$('#rList').addEventListener('click',e=>{
- const lr=$('#rList').getBoundingClientRect();
- const top=Math.max(lr.top,0), bottom=Math.min(lr.bottom,innerHeight-100);
- kpHit(e.clientX,e.clientY,{left:0,width:innerWidth,top,height:Math.max(80,bottom-top)});
-});
-// Gros chiffre : haut = +10, bas = +1
-function numTap(e){
- const r=e.currentTarget.getBoundingClientRect();
- buf+= (e.clientY<r.top+r.height/2)?10:1; typed=true;
+function homeZones(){
+ const COLX=[14.6,38.1,61.9,85.4],ROWY=[14.6,25.4,36.3,47.1,57.9,68.7,92.3],W=18.6,H=8.6;
+ const at=(r,c)=>({x:COLX[c-1]-W/2,y:ROWY[r-1]-H/2,w:W,h:H,on:true});
+ return {'1':at(3,1),'2':at(3,2),'3':at(3,3),'4':at(4,1),'5':at(4,2),'6':at(4,3),'7':at(5,1),'8':at(5,2),'9':at(5,3),'0':at(6,2),
+  C:{x:5,y:10,w:42,h:20.5,on:true},OK:at(4,4)};
 }
-$('#balCard .num').addEventListener('click',e=>{e.stopPropagation();numTap(e)});
-$('#bigCard .num').addEventListener('click',e=>{e.stopPropagation();numTap(e)});
-// Valider / effacer
-$('#profileBtn').addEventListener('click',validate);
-$('#recTitle').addEventListener('click',validate);
-$('#msgBtn').addEventListener('click',clearBuf);
-$('#mrH').addEventListener('click',clearBuf);
+const ZDEF=()=>({home:homeZones(),accueil:gridZones(2,36,98,65),rec:gridZones(4,26,96,51),menu:gridZones(2,30,98,85,false)});
+let Z=ZDEF();
+try{const z=JSON.parse(localStorage.getItem('sbx_zones')||'null');if(z)Z={...Z,...z}}catch(e){}
+const saveZ=()=>{try{localStorage.setItem('sbx_zones',JSON.stringify(Z))}catch(e){}};
+function curScreen(){
+ if($('#home').classList.contains('on'))return 'home';
+ return {scrAccueil:'accueil',scrRec:'rec',scrMenu:'menu'}[cur]||null;
+}
+function zoneAt(scr,x,y){
+ const xp=x/innerWidth*100,yp=y/VH*100,zs=Z[scr];if(!zs)return null;
+ for(const k of KEYS){const z=zs[k];if(z&&z.on&&xp>=z.x&&xp<=z.x+z.w&&yp>=z.y&&yp<=z.y+z.h)return [k,z]}
+ return null;
+}
+function pressFx(z){
+ const p=document.createElement('div');p.className='press on';
+ p.style.left=z.x+'%';p.style.top=z.y+'%';p.style.width=z.w+'%';p.style.height=z.h+'%';
+ $('#home').appendChild(p);setTimeout(()=>p.classList.remove('on'),120);setTimeout(()=>p.remove(),400);
+}
+function keyPress(scr,k,z){
+ if(k==='C'){buf=0;typed=false;return}
+ if(k!=='OK'){buf=buf*10+(+k);typed=true;return}
+ const n=typed?buf:null;buf=0;typed=false;
+ if(scr==='home'){launch(z,n);return}
+ if(scr==='menu'){if(n!=null)calLive=n;return}
+ if(n>0)arm(n);
+}
+// un seul écouteur (phase de capture) : déclencheur « prochain toucher », puis claviers
+document.addEventListener('click',e=>{
+ if($('#set').classList.contains('on')||$('#editor').classList.contains('on'))return;
+ if(S.trig==='tap'&&armed&&Date.now()-armedAt>500&&curScreen()!=='home'){e.stopPropagation();e.preventDefault();fire();return}
+ const scr=curScreen();if(!scr)return;
+ const hit=zoneAt(scr,e.clientX,e.clientY);if(!hit)return;
+ e.stopPropagation();e.preventDefault();
+ if(scr==='home')pressFx(hit[1]);
+ keyPress(scr,hit[0],hit[1]);
+},true);
+
+/* ---------- éditeur de zones ---------- */
+let edScr='home';
+function edShow(scr){
+ edScr=scr;$('#edScr').value=scr;
+ if(scr==='home'){$('#home').classList.add('on')}
+ else{$('#home').classList.remove('on');show({accueil:'scrAccueil',rec:'scrRec',menu:'scrMenu'}[scr]);$('.scr.on').scrollTop=0}
+ const box=$('#edBoxes');box.innerHTML='';
+ KEYS.forEach(k=>{
+  const z=Z[scr][k];const d=document.createElement('div');
+  d.className='zb'+(z.on?'':' off');d.textContent=LBL[k]||k;
+  const pos=()=>{d.style.left=z.x+'%';d.style.top=z.y+'%';d.style.width=z.w+'%';d.style.height=z.h+'%'};pos();
+  const h=document.createElement('div');h.className='h';d.appendChild(h);
+  let st=null,lastT=0;
+  d.addEventListener('pointerdown',e=>{
+   e.preventDefault();e.stopPropagation();d.setPointerCapture(e.pointerId);
+   const now=Date.now();
+   if(now-lastT<300&&e.target!==h){z.on=!z.on;d.classList.toggle('off',!z.on);saveZ();lastT=0;st=null;return}
+   lastT=now;
+   st={mode:e.target===h?'size':'move',x:e.clientX,y:e.clientY,z:{...z}};
+   box.appendChild(d);
+  });
+  d.addEventListener('pointermove',e=>{
+   if(!st)return;const dx=(e.clientX-st.x)/innerWidth*100,dy=(e.clientY-st.y)/VH*100;
+   if(st.mode==='move'){z.x=Math.max(-2,Math.min(100-z.w+2,st.z.x+dx));z.y=Math.max(-2,Math.min(100-z.h+2,st.z.y+dy))}
+   else{z.w=Math.max(5,st.z.w+dx);z.h=Math.max(2.5,st.z.h+dy)}
+   pos();
+  });
+  d.addEventListener('pointerup',()=>{if(st){st=null;saveZ()}});
+  box.appendChild(d);
+ });
+}
+function openEditor(){$('#set').classList.remove('on');$('#editor').classList.add('on');edShow(edScr)}
+$('#sZones').addEventListener('click',()=>{readSet();renderMenu();openEditor()});
+$('#edScr').addEventListener('change',e=>edShow(e.target.value));
+$('#edMove').addEventListener('click',()=>$('#edBar').classList.toggle('top'));
+$('#edAll').addEventListener('click',()=>{const zs=Z[edScr],on=!KEYS.every(k=>zs[k].on);KEYS.forEach(k=>zs[k].on=on);saveZ();edShow(edScr)});
+$('#edReset').addEventListener('click',()=>{Z[edScr]=ZDEF()[edScr];saveZ();edShow(edScr)});
+$('#edDone').addEventListener('click',()=>{$('#editor').classList.remove('on');openSet()});
 
 /* ---------- recharge (saisie à la vue) ---------- */
 let rl=0;
@@ -402,7 +639,8 @@ function fire(){
  if(!armed||busy)return;
  busy=true; const n=armed; armed=0; markArmed(false);
  const from=bal,to=bal+n,t0=performance.now(),D=Math.min(2600,1100+n*25);
- const card=$('#scrRec').classList.contains('on')?$('#bigCard'):$('#balCard');
+ const card=cur==='scrRec'?$('#bigCard'):$('#balCard');
+ if(cur!=='scrRec'&&cur!=='scrAccueil')show('scrAccueil');
  card.classList.remove('pulse');void card.offsetWidth;card.classList.add('pulse');
  burst(card);
  const step=t=>{
@@ -429,18 +667,11 @@ function burst(card){
 }
 
 /* ---------- déclencheurs ---------- */
-// double-toucher la carte : toujours actif (secours)
 let lastCardTap=0;
 ['#balCard','#bigCard'].forEach(s=>$(s).addEventListener('click',()=>{const t=Date.now();if(t-lastCardTap<350)fire();lastCardTap=t}));
-// prochain toucher
-document.addEventListener('click',e=>{
- if(S.trig==='tap'&&armed&&Date.now()-armedAt>500&&!$('#set').classList.contains('on'))fire();
-},true);
-// verrouiller / rouvrir
 document.addEventListener('visibilitychange',()=>{
- if(document.visibilityState==='visible'){greet();if(S.trig==='visible'&&armed)setTimeout(fire,700)}
+ if(document.visibilityState==='visible'){fitH();greet();if(S.trig==='visible'&&armed)setTimeout(fire,700)}
 });
-// face cachée
 let faceDownSeen=false;
 window.addEventListener('deviceorientation',e=>{
  if(S.trig!=='facedown'||!armed||e.beta==null)return;
@@ -456,7 +687,6 @@ $('#sPerm').addEventListener('click',async()=>{
   }else $('#sPerm').textContent='Autorisé ✓';
  }catch(e){$('#sPerm').textContent='Erreur'}
 });
-// tirer pour actualiser
 (()=>{const sc=$('#scrAccueil');let y0=null,dy=0;
  sc.addEventListener('touchstart',e=>{y0=sc.scrollTop<=0?e.touches[0].clientY:null;dy=0},{passive:true});
  sc.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;$('#ptr').style.opacity=Math.min(1,dy/90)},{passive:true});
@@ -465,7 +695,6 @@ $('#sPerm').addEventListener('click',async()=>{
   else $('#ptr').style.opacity=0; y0=null;
  });
 })();
-// frotter la carte
 ['#balCard','#bigCard'].forEach(sel=>{const el=$(sel);let lx=null,dir=0,n=0,t0=0;
  el.addEventListener('touchstart',e=>{lx=e.touches[0].clientX;dir=0;n=0;t0=Date.now()},{passive:true});
  el.addEventListener('touchmove',e=>{const x=e.touches[0].clientX,d=Math.sign(x-lx);if(Math.abs(x-lx)>12){if(d&&d!==dir){n++;dir=d}lx=x}
@@ -473,44 +702,15 @@ $('#sPerm').addEventListener('click',async()=>{
 });
 
 /* ---------- faux écran d'accueil ---------- */
-const COLX=[14.6,38.1,61.9,85.4], ROWY=[14.6,25.4,36.3,47.1,57.9,68.7,92.3];
-const DIG={'3,1':1,'3,2':2,'3,3':3,'4,1':4,'4,2':5,'4,3':6,'5,1':7,'5,2':8,'5,3':9,'6,2':0};
-let hBuf=0,hTyped=false;
-function cellAt(xp,yp){
- if(xp>4&&xp<48&&yp>9.5&&yp<30.5)return 'w';
- for(let r=0;r<7;r++)for(let c=0;c<4;c++)
-  if(Math.abs(xp-COLX[c])<9.5&&Math.abs(yp-ROWY[r])<4.6)return (r+1)+','+(c+1);
- return null;
-}
-function pressAt(r,c){
- const p=document.createElement('div');p.className='press on';
- const w=18.6*innerWidth/100;
- p.style.width=p.style.height=w+'px';
- p.style.left=(COLX[c-1]*innerWidth/100-w/2)+'px';
- p.style.top=(ROWY[r-1]*innerHeight/100-w/2)+'px';
- $('#home').appendChild(p);
- setTimeout(()=>p.classList.remove('on'),120);setTimeout(()=>p.remove(),400);
-}
-$('#home').addEventListener('click',e=>{
- const xp=e.clientX/innerWidth*100, yp=e.clientY/innerHeight*100;
- const k=cellAt(xp,yp); if(!k)return;
- if(k==='w'){hBuf=0;hTyped=false;return}
- const [r,c]=k.split(',').map(Number);
- pressAt(r,c);
- if(r===+S.row&&c===+S.col){launch(r,c);return}
- if(k==='6,1'){hBuf=0;hTyped=false;return}
- if(k in DIG){hBuf=hBuf*10+DIG[k];hTyped=true}
-});
-function launch(r,c){
- bal=hTyped?hBuf:+S.base; hBuf=0;hTyped=false;
+function launch(z,n){
+ bal=n!=null?n:+S.base;
  greet();setBal(bal);show('scrAccueil');$('#scrAccueil').scrollTop=0;
  const app=$('#app');
- app.style.transformOrigin=`${COLX[c-1]}% ${ROWY[r-1]}%`;
+ app.style.transformOrigin=`${z.x+z.w/2}% ${z.y+z.h/2}%`;
  app.style.zIndex=30;
  app.animate([{transform:'scale(.16)',borderRadius:'60px',opacity:.4},{transform:'scale(1)',borderRadius:'0px',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.85,.25,1)'})
   .onfinish=()=>{app.style.zIndex='';$('#home').classList.remove('on')};
 }
-
 async function loadHome(){
  const b=await get('home').catch(()=>null);
  if(b){$('#home').style.backgroundImage=`url(${URL.createObjectURL(b)})`;$('#homeMsg').style.display='none'}
@@ -521,10 +721,7 @@ function processHome(file){
   const W=Math.min(img.width,1290),H=Math.round(img.height*W/img.width);
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   x.drawImage(img,0,0,W,H);
-  if(S.bar){ // remplace la barre d'état par un morceau de fond d'écran étiré
-   const sy=Math.round(H*.068),sh=Math.round(H*.02);
-   x.drawImage(cv,0,sy,W,sh,0,0,W,sy);
-  }
+  if(S.bar){const sy=Math.round(H*.068),sh=Math.round(H*.02);x.drawImage(cv,0,sy,W,sh,0,0,W,sy)}
   cv.toBlob(async bl=>{await put('home',bl);await loadHome();$('#sHomeBtn').textContent='Chargée ✓'},'image/jpeg',.92);
  };
  img.src=URL.createObjectURL(file);
@@ -553,28 +750,32 @@ $('#sIcon').addEventListener('change',e=>{
 });
 
 /* ---------- réglages ---------- */
-for(let r=1;r<=7;r++)$('#sRow').insertAdjacentHTML('beforeend',`<option>${r}</option>`);
 function fillSet(){
  $('#sMode').value=S.mode;$('#sTrig').value=S.trig;$('#sName').value=S.name;$('#sBase').value=S.base;
- $('#sExp').value=S.exp;$('#sExpD').value=S.expD;$('#sBar').checked=S.bar;$('#sRow').value=S.row;$('#sCol').value=S.col;
+ $('#sExp').value=S.exp;$('#sExpD').value=S.expD;$('#sBar').checked=S.bar;
+ $('#sCal').value=S.cal;$('#sPeek').value=S.peek;$('#sMenu').value=S.menu;
 }
 function readSet(){
  S.mode=$('#sMode').value;S.trig=$('#sTrig').value;S.name=$('#sName').value||'Michael';
  S.base=Math.max(0,parseInt($('#sBase').value)||0);S.exp=Math.max(0,parseInt($('#sExp').value)||0);
- S.expD=$('#sExpD').value||'1 juin';S.row=+$('#sRow').value;S.col=+$('#sCol').value;save();
+ S.expD=$('#sExpD').value||'1 juin';S.cal=Math.max(0,parseInt($('#sCal').value)||0);
+ S.peek=$('#sPeek').value;S.menu=$('#sMenu').value.trim()||MENU_DEF;save();
 }
 function openSet(){fillSet();$('#set').classList.add('on')}
 $('#sGo').addEventListener('click',()=>{readSet();$('#set').classList.remove('on');start()});
-// 3 touchers rapides en haut de l'écran
+// Réglages : icône du compte (la tête)
+$('#profileBtn').addEventListener('click',openSet);
+// Faux écran d'accueil : 3 touchers rapides tout en haut
 let tt=[];
 document.addEventListener('pointerdown',e=>{
- if(e.clientY>60)return;const n=Date.now();tt=tt.filter(t=>n-t<700);tt.push(n);
+ if(!$('#home').classList.contains('on')||$('#editor').classList.contains('on')||e.clientY>60)return;
+ const n=Date.now();tt=tt.filter(t=>n-t<700);tt.push(n);
  if(tt.length>=3){tt=[];openSet()}
 },true);
 
 function start(){
- bal=+S.base;armed=0;markArmed(false);clearBuf();hBuf=0;hTyped=false;
- greet();setBal(bal);show('scrAccueil');
+ bal=+S.base;armed=0;markArmed(false);buf=0;typed=false;calLive=null;lastItem=null;
+ greet();setBal(bal);renderMenu();renderPeek();show('scrAccueil');$('#scrAccueil').scrollTop=0;
  $('#home').classList.toggle('on',S.mode==='predict');
 }
 
@@ -583,9 +784,9 @@ let ic=null;try{ic=localStorage.getItem('sbx_icon')}catch(e){}
 setIcon(ic||defaultIcon());
 loadHome();
 start();
-if(!localStorage.getItem('sbx_set'))openSet();
+let first=true;try{first=!localStorage.getItem('sbx_set')}catch(e){}
+if(first)openSet();
 })();
 </script>
 </body>
 </html>
-
