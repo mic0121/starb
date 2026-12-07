@@ -251,7 +251,8 @@ html,body{height:var(--vh,100%);overflow:hidden;background:#f3f3f1;font-family:"
 .mSearch input{flex:1;border:0;background:transparent;font:inherit;font-size:16px;color:#1e1e1e;outline:none;min-width:0;-webkit-user-select:text;user-select:text;padding:0}
 .mSearch input::placeholder{color:#777}
 .mSearch svg circle,.mSearch svg path{transition:stroke .3s}
-#scrMenu.forced .mSearch svg circle,#scrMenu.forced .mSearch svg path{stroke:#5d5d5d}
+.fDot{display:none;width:5px;height:5px;border-radius:50%;background:#9a9a9a;margin-left:5px;vertical-align:2px}
+#scrMenu.forced .fDot{display:inline-block}
 .mSrow{display:flex;align-items:center}
 .mSrow .mSearch{flex:1}
 #mCancel{display:none;color:var(--g);font-size:15px;font-weight:600;padding:16px 16px 4px 0}
@@ -285,8 +286,7 @@ html,body{height:var(--vh,100%);overflow:hidden;background:#f3f3f1;font-family:"
 .scBal{font-size:14px;color:#555;margin-top:10px}
 
 /* Cadeau (peek) */
-#gift{position:absolute;inset:0;background:#fff;z-index:9;display:none;overflow:hidden;padding-top:var(--top)}
-#gift.on{display:block}
+#scrGift{background:#fff}
 .gT{font-size:34px;font-weight:700;letter-spacing:-.4px;padding:30px 16px 0}
 .gS{font-size:15px;color:#555;padding:6px 16px 0}
 .gH{font-size:13px;font-weight:700;letter-spacing:1.6px;padding:28px 16px 12px}
@@ -410,8 +410,8 @@ html,body{height:var(--vh,100%);overflow:hidden;background:#f3f3f1;font-family:"
 
  <!-- MENU -->
  <section id="scrMenu" class="scr">
-  <div class="mTitle">Commander</div>
-  <div class="mTabs" id="mTabs"><div class="act" data-tab="menu">Menu</div><div data-tab="rec">Récents</div><div data-tab="fav">Favoris</div><div data-tab="prev">Précédents</div></div>
+  <div class="mTitle" id="mTitle">Commander</div>
+  <div class="mTabs" id="mTabs"><div class="act" data-tab="menu">Menu</div><div data-tab="rec">Récents</div><div data-tab="fav">Favoris</div><div data-tab="prev">Précédents<span class="fDot"></span></div></div>
   <div class="mSrow"><label class="mSearch"><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#777" stroke-width="1.8"/><path d="M11.2 11.2l4.3 4.3" stroke="#777" stroke-width="1.8"/></svg><input id="mQ" type="search" placeholder="Rechercher dans le menu" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label><div id="mCancel">Annuler</div></div>
   <div id="searchRes"></div>
   <div id="menuList"></div>
@@ -453,14 +453,14 @@ html,body{height:var(--vh,100%);overflow:hidden;background:#f3f3f1;font-family:"
  </section>
 
  <!-- CADEAU (peek, tenir le doigt) -->
- <div id="gift">
+ <section id="scrGift" class="scr">
   <div class="gT">Cadeau</div>
   <div class="gS">Envoyez une carte-cadeau numérique.</div>
   <div class="gH">EN VEDETTE</div>
   <div class="gBig"><svg class="leaves" viewBox="0 0 360 200" preserveAspectRatio="none"><ellipse cx="300" cy="30" rx="70" ry="22" transform="rotate(-25 300 30)" fill="#2a4a3f"/><ellipse cx="60" cy="20" rx="60" ry="18" transform="rotate(20 60 20)" fill="#2a4a3f"/><circle cx="250" cy="20" r="10" fill="#c9a258"/><circle cx="320" cy="60" r="8" fill="#c9a258"/></svg><div class="w" id="gW"></div><div class="s" id="gS2"></div></div>
   <div class="gH">CATÉGORIES</div>
   <div class="gRow"><div><i style="background:#c9a258"></i><span id="gC1">Merci</span></div><div><i style="background:#7a4a2a"></i><span id="gC2">Joyeux anniversaire</span></div><div><i style="background:#296242"></i><span>Temps des Fêtes</span></div></div>
- </div>
+ </section>
 
  <!-- RECHARGE -->
  <section id="scrReload" class="scr">
@@ -477,7 +477,7 @@ html,body{height:var(--vh,100%);overflow:hidden;background:#f3f3f1;font-family:"
   <div class="t on" data-t="scrAccueil"><svg width="30" height="28" viewBox="0 0 30 28"><path d="M15 1L1 13h4v14h7v-8h6v8h7V13h4L23 6.3V2h-4v1.2z" fill="#111"/></svg>Accueil</div>
   <div class="t" data-t="scrScan"><svg width="28" height="28" viewBox="0 0 28 28"><g fill="none" stroke="#111" stroke-width="3"><rect x="2" y="2" width="9" height="9" rx="1.5"/><rect x="17" y="2" width="9" height="9" rx="1.5"/><rect x="2" y="17" width="9" height="9" rx="1.5"/></g><path d="M16 16h4v4h-4zM22 16h4v4h-4zM19 20h4v3h-4zM16 23h3v3h-3zM23 23h3v3h-3z" fill="#111"/></svg>Scanner</div>
   <div class="t" data-t="scrMenu"><svg width="24" height="30" viewBox="0 0 24 30"><path d="M3 1h18v4h1l-2.5 24h-15L2 5h1z" fill="#111"/><circle cx="12" cy="15" r="4.3" fill="#fff"/></svg>Commander</div>
-  <div class="t" id="giftTab"><svg width="30" height="28" viewBox="0 0 30 28"><path d="M2 9h26v6H2zM4 15h22v12H4z" fill="#111"/><path d="M15 9v18M15 9c-3-6-9-6-8-2 1 3 8 2 8 2zm0 0c3-6 9-6 8-2-1 3-8 2-8 2z" stroke="#fff" stroke-width="1.6" fill="none"/></svg>Cadeau</div>
+  <div class="t" data-t="scrGift"><svg width="30" height="28" viewBox="0 0 30 28"><path d="M2 9h26v6H2zM4 15h22v12H4z" fill="#111"/><path d="M15 9v18M15 9c-3-6-9-6-8-2 1 3 8 2 8 2zm0 0c3-6 9-6 8-2-1 3-8 2-8 2z" stroke="#fff" stroke-width="1.6" fill="none"/></svg>Cadeau</div>
   <div class="t" data-t="scrRec"><svg width="30" height="29" viewBox="0 0 30 29"><path d="M15 1l4.2 9.3 10.1 1-7.6 6.8 2.2 10L15 22.8 6.1 28.1l2.2-10L.7 11.3l10.1-1z" fill="#111"/></svg>Récompenses</div>
  </nav>
 </div>
@@ -536,7 +536,7 @@ html,body{height:var(--vh,100%);overflow:hidden;background:#f3f3f1;font-family:"
    <div class="row"><div class="lb"><i style="background:#111">▣</i><span>QR = item cliqué<small>Sinon : toujours l’item forcé</small></span></div><label class="sw"><input type="checkbox" id="sQRF"><span></span></label></div>
    <div class="row"><div class="lb"><i style="background:#296242">D.</i><span>Initiale du nom<small>Écran Scanner : « Michael D. »</small></span></div><input type="text" id="sInit"></div>
   </div>
-  <div class="hint">Commander → touche « Précédents » : forçage activé (la loupe fonce un peu). « Menu » le désactive. Peu importe ce qu’on tape, c’est ton « texte affiché » qui apparaît, lettre par lettre, et la recherche propose l’item forcé. Le QR de l’onglet Scanner révèle le dernier item cliqué par le spectateur (ou l’item forcé si rien n’a été cliqué). Garde le doigt sur « Cadeau » : peek de ce qui a vraiment été tapé et de l’item consulté.</div>
+  <div class="hint">Commander → touche 3 fois le titre « Commander » : forçage activé (petit point gris à côté de « Précédents »). 3 touches de plus le désactivent. Peu importe ce qu’on tape, c’est ton « texte affiché » qui apparaît, lettre par lettre, et la recherche propose l’item forcé. Le QR de l’onglet Scanner révèle le dernier item cliqué par le spectateur (ou l’item forcé si rien n’a été cliqué). Onglet « Cadeau » : peek de ce qui a vraiment été tapé et de l’item consulté.</div>
 
   <div class="cap">Menu et calories</div>
   <div class="grp">
@@ -724,7 +724,7 @@ function renderPeek(){
 /* ---------- navigation ---------- */
 let cur='scrAccueil';
 function show(id){
- cur=id;$('#gift').classList.remove('on');if(id==='scrScan')renderScan();
+ cur=id;if(id==='scrScan')renderScan();if(id==='scrGift')renderGift();
  $$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
  $$('#nav .t').forEach(t=>t.classList.toggle('on',t.dataset.t===id||(id==='scrItem'&&t.dataset.t==='scrMenu')));
  $('#nav').style.display=(id==='scrReload'||id==='scrItem')?'none':'flex';
@@ -1233,20 +1233,20 @@ $('#mCancel').addEventListener('click',()=>{resetSearch(false);mQ.blur()});
 $('#mTabs').addEventListener('click',e=>{
  const d=e.target.closest('[data-tab]');if(!d)return;
  $$('#mTabs div').forEach(x=>x.classList.toggle('act',x===d));
- const t=d.dataset.tab;
- if(t==='prev'||t==='menu'){const f=t==='prev';if(f!==forced){forced=f;$('#scrMenu').classList.toggle('forced',f);resetSearch(false)}}
+});
+let mtT=[];
+$('#mTitle').addEventListener('click',()=>{
+ const n=Date.now();mtT=mtT.filter(t=>n-t<700);mtT.push(n);
+ if(mtT.length>=3){mtT=[];forced=!forced;$('#scrMenu').classList.toggle('forced',forced);resetSearch(false)}
 });
 
-/* ---------- Cadeau : peek tant que le doigt est dessus ---------- */
-const gTab=$('#giftTab');
+/* ---------- Cadeau : écran de peek ---------- */
 function renderGift(){
  const it=lastItem&&lastItem.name;
  $('#gW').textContent=peekTyped||it||'Joyeux temps des Fêtes';
  $('#gS2').textContent=peekTyped&&it?it:'Pour quelqu’un de spécial';
 }
-gTab.addEventListener('pointerdown',e=>{e.preventDefault();renderGift();$('#gift').classList.add('on');$$('#nav .t').forEach(t=>t.classList.toggle('on',t===gTab))});
-['pointerup','pointercancel','pointerleave'].forEach(ev=>gTab.addEventListener(ev,()=>{if($('#gift').classList.contains('on'))show(cur)}));
-gTab.addEventListener('contextmenu',e=>e.preventDefault());
+
 
 function start(){
  bal=+S.base;armed=0;markArmed(false);buf=0;typed=false;$('#homePeek').textContent='';calLive=null;lastItem=null;
