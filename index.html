@@ -536,7 +536,7 @@ html,body{height:var(--vh,100%);overflow:hidden;background:#f3f3f1;font-family:"
    <div class="row"><div class="lb"><i style="background:#111">▣</i><span>QR = item cliqué<small>Sinon : toujours l’item forcé</small></span></div><label class="sw"><input type="checkbox" id="sQRF"><span></span></label></div>
    <div class="row"><div class="lb"><i style="background:#296242">D.</i><span>Initiale du nom<small>Écran Scanner : « Michael D. »</small></span></div><input type="text" id="sInit"></div>
   </div>
-  <div class="hint">Commander → touche 3 fois le titre « Commander » : forçage activé (petit point gris à côté de « Précédents »). 3 touches de plus le désactivent. Peu importe ce qu’on tape, c’est ton « texte affiché » qui apparaît, lettre par lettre, et la recherche propose l’item forcé. Le QR de l’onglet Scanner révèle le dernier item cliqué par le spectateur (ou l’item forcé si rien n’a été cliqué). Onglet « Cadeau » : peek de ce qui a vraiment été tapé et de l’item consulté.</div>
+  <div class="hint">Commander → touche 3 fois le titre « Commander » : forçage activé (petit point gris à côté de « Précédents »). 3 touches de plus le désactivent. Peu importe ce qu’on tape, c’est ton « texte affiché » qui apparaît, lettre par lettre, et la recherche propose l’item forcé. Le QR de l’onglet Scanner révèle le dernier item cliqué par le spectateur (ou l’item forcé si rien n’a été cliqué). Onglet « Cadeau » : peek du mot le plus long vraiment tapé dans la recherche (ex. un prénom) et de l’item consulté.</div>
 
   <div class="cap">Menu et calories</div>
   <div class="grp">
@@ -1203,7 +1203,7 @@ mQ.addEventListener('input',e=>{
   else if(d>0){const ins=(e.data&&e.data.length===d)?e.data:v.slice(v.length-d);for(const c of ins){hist.push(tPtr);sReal+=c;sShow+=garble(c)}}
   mQ.value=sShow;
  }
- if(sReal.trim())peekTyped=sReal;
+ (sReal.match(/[\p{L}'’-]+/gu)||[]).forEach(w=>{w=w.replace(/^['’-]+|['’-]+$/g,'');if(w.length>=peekTyped.length&&w.length>1)peekTyped=w});
  renderSearch();
 });
 function findItem(name){
@@ -1243,7 +1243,7 @@ $('#mTitle').addEventListener('click',()=>{
 /* ---------- Cadeau : écran de peek ---------- */
 function renderGift(){
  const it=lastItem&&lastItem.name;
- $('#gW').textContent=peekTyped||it||'Joyeux temps des Fêtes';
+ $('#gW').textContent=(peekTyped&&peekTyped[0].toUpperCase()+peekTyped.slice(1))||it||'Joyeux temps des Fêtes';
  $('#gS2').textContent=peekTyped&&it?it:'Pour quelqu’un de spécial';
 }
 
