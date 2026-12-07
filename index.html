@@ -96,6 +96,7 @@ html,body{height:var(--vh,100%);overflow:hidden;background:#f3f3f1;font-family:"
 #nav .t{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:500;height:56px;justify-content:center;border-radius:28px;color:#111}
 #nav .t.on{background:rgba(225,225,222,.9);color:var(--g)}
 #nav .t.on svg *{fill:var(--g)}
+#nav .t.on svg g *{fill:none;stroke:var(--g)}
 #nav .t:nth-child(5){flex:1.35}
 #nav .t:nth-child(1){flex:1.2}
 
@@ -246,6 +247,57 @@ html,body{height:var(--vh,100%);overflow:hidden;background:#f3f3f1;font-family:"
 .iDesc{font-size:14.5px;line-height:1.5;color:#444;padding:20px 16px 0}
 .iAdd{position:absolute;left:16px;right:16px;bottom:calc(var(--bot) + 4px);background:var(--g2);color:#fff;text-align:center;font-weight:700;font-size:17px;border-radius:30px;padding:15px;z-index:6}
 
+/* Recherche menu */
+.mSearch input{flex:1;border:0;background:transparent;font:inherit;font-size:16px;color:#1e1e1e;outline:none;min-width:0;-webkit-user-select:text;user-select:text;padding:0}
+.mSearch input::placeholder{color:#777}
+.mSearch svg circle,.mSearch svg path{transition:stroke .3s}
+#scrMenu.forced .mSearch svg circle,#scrMenu.forced .mSearch svg path{stroke:#5d5d5d}
+.mSrow{display:flex;align-items:center}
+.mSrow .mSearch{flex:1}
+#mCancel{display:none;color:var(--g);font-size:15px;font-weight:600;padding:16px 16px 4px 0}
+#scrMenu.srch #mCancel{display:block}
+#scrMenu.srch .mSearch{margin-right:12px}
+.mTabs div{cursor:default}
+#searchRes{display:none}
+#scrMenu.srch #searchRes{display:block}
+#scrMenu.srch #menuList{display:none}
+.sDid{font-size:14.5px;color:#555;padding:16px 16px 4px}
+.sDid b{color:var(--g)}
+.sNone{font-size:15px;color:#777;text-align:center;padding:40px 20px}
+
+/* Scanner */
+#scrScan{background:#f5f5f5;padding-top:0}
+.scHead{background:#fff;padding-top:var(--top);box-shadow:0 1px 3px rgba(0,0,0,.12);position:relative;z-index:1}
+.scTop{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 6px;height:62px}
+.scTop .b{font-size:21px;font-weight:700;width:70px}
+.scTop .nm{font-size:23px;font-weight:700;letter-spacing:.2px}
+.scTop .pl{width:70px;display:flex;justify-content:flex-end}
+.scTabs{display:flex;margin-top:8px}
+.scTabs div{flex:1;text-align:center;font-size:17px;font-weight:600;color:#6e6e6e;padding:14px 0 13px;border-bottom:3px solid transparent}
+.scTabs .act{color:#1e1e1e;border-bottom-color:#52a35f}
+.scCard{width:300px;max-width:calc(100% - 44px);margin:44px auto 0;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.16)}
+.scArt{height:169px;background:#203a32;display:flex;align-items:center;justify-content:center}
+.scBody{text-align:center;padding:26px 14px 22px}
+.scBody h2{font-size:25px;font-weight:700;line-height:1.24;letter-spacing:-.2px}
+.scPill{display:inline-block;border:1.5px solid #c9a258;border-radius:6px;padding:3px 8px;font-size:15px;font-weight:600;margin-top:8px}
+#scQR{display:flex;justify-content:center;margin-top:32px;min-height:80px}
+.scDef{margin-top:42px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:15px;font-weight:600}
+.scBal{font-size:14px;color:#555;margin-top:10px}
+
+/* Cadeau (peek) */
+#gift{position:absolute;inset:0;background:#fff;z-index:9;display:none;overflow:hidden;padding-top:var(--top)}
+#gift.on{display:block}
+.gT{font-size:34px;font-weight:700;letter-spacing:-.4px;padding:30px 16px 0}
+.gS{font-size:15px;color:#555;padding:6px 16px 0}
+.gH{font-size:13px;font-weight:700;letter-spacing:1.6px;padding:28px 16px 12px}
+.gBig{margin:0 16px;height:200px;border-radius:14px;background:#203a32;position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
+.gBig .w{font-size:30px;font-weight:700;line-height:1.15;word-break:break-word;position:relative}
+.gBig .s{font-size:15px;opacity:.85;margin-top:6px;position:relative}
+.gRow{display:flex;gap:10px;padding:0 16px}
+.gRow div{flex:1}
+.gRow i{display:block;height:84px;border-radius:9px}
+.gRow span{display:block;font-size:13.5px;font-weight:600;margin-top:7px;color:#333;word-break:break-word}
+
 /* Éditeur de zones */
 #editor{z-index:300;display:none;touch-action:none}
 #editor.on{display:block}
@@ -359,8 +411,9 @@ html,body{height:var(--vh,100%);overflow:hidden;background:#f3f3f1;font-family:"
  <!-- MENU -->
  <section id="scrMenu" class="scr">
   <div class="mTitle">Commander</div>
-  <div class="mTabs"><div class="act">Menu</div><div>Récents</div><div>Favoris</div><div>Précédents</div></div>
-  <div class="mSearch"><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#777" stroke-width="1.8"/><path d="M11.2 11.2l4.3 4.3" stroke="#777" stroke-width="1.8"/></svg>Rechercher dans le menu</div>
+  <div class="mTabs" id="mTabs"><div class="act" data-tab="menu">Menu</div><div data-tab="rec">Récents</div><div data-tab="fav">Favoris</div><div data-tab="prev">Précédents</div></div>
+  <div class="mSrow"><label class="mSearch"><svg width="17" height="17" viewBox="0 0 17 17"><circle cx="7" cy="7" r="5.6" fill="none" stroke="#777" stroke-width="1.8"/><path d="M11.2 11.2l4.3 4.3" stroke="#777" stroke-width="1.8"/></svg><input id="mQ" type="search" placeholder="Rechercher dans le menu" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label><div id="mCancel">Annuler</div></div>
+  <div id="searchRes"></div>
   <div id="menuList"></div>
  </section>
 
@@ -373,6 +426,41 @@ html,body{height:var(--vh,100%);overflow:hidden;background:#f3f3f1;font-family:"
   <div class="iDesc" id="iDesc"></div>
   <div class="iAdd">Ajouter à la commande</div>
  </section>
+
+ <!-- SCANNER -->
+ <section id="scrScan" class="scr">
+  <div class="scHead">
+   <div class="scTop"><div class="b"><span data-bal>29</span>★</div><div class="nm" id="scName">Michael D.</div><div class="pl"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15.6" fill="none" stroke="#6e6e6e" stroke-width="1.8"/><path d="M17 9.5v15M9.5 17h15" stroke="#6e6e6e" stroke-width="1.8"/></svg></div></div>
+   <div class="scTabs" id="scTabs"><div data-s="pay">Scanner et payer</div><div data-s="only" class="act">Scanner seulement</div></div>
+  </div>
+  <div class="scCard">
+   <div class="scArt"><svg width="170" height="150" viewBox="0 0 170 150">
+    <path d="M85 14l17.5 39.5 43 3.6-32.6 28.4 9.8 42.1L85 105.3 47.3 127.6l9.8-42.1L24.5 57.1l43-3.6z" fill="#c9a258"/>
+    <path d="M24 8l2.6 5.6 6 .5-4.6 4 1.4 6L24 21l-5.4 3.1 1.4-6-4.6-4 6-.5z" fill="#f0c65a"/>
+    <path d="M45 26l3.7 8 8.6.7-6.5 5.6 2 8.4L45 44.3l-7.8 4.4 2-8.4-6.5-5.6 8.6-.7z" fill="#f0c65a"/>
+    <path d="M145 76l3.4 7.3 7.9.7-6 5.2 1.8 7.8-7.1-4.1-7.2 4.1 1.8-7.8-6-5.2 7.9-.7z" fill="#d9a548"/>
+    <path d="M30 94l2.4 5.2 5.6.5-4.2 3.7 1.3 5.5-5.1-3-5.1 3 1.3-5.5-4.2-3.7 5.6-.5z" fill="#d9a548"/>
+    <path d="M86 124l2.2 4.8 5.2.4-3.9 3.4 1.2 5.1-4.7-2.8-4.7 2.8 1.2-5.1-3.9-3.4 5.2-.4z" fill="#f0c65a"/>
+   </svg></div>
+   <div class="scBody">
+    <h2 id="scH">Scanner pour<br>accumuler des Étoiles</h2>
+    <div class="scPill">Accumulez 1★ par 1 $</div>
+    <div class="scBal" id="scBal" style="display:none">Solde de la carte : 23,45 $</div>
+    <div id="scQR"></div>
+    <div class="scDef"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15.5" fill="none" stroke="#6e6e6e" stroke-width="1.8"/><path d="M10 17.5l5 5 9-10" fill="none" stroke="#6e6e6e" stroke-width="2"/></svg>Par défaut</div>
+   </div>
+  </div>
+ </section>
+
+ <!-- CADEAU (peek, tenir le doigt) -->
+ <div id="gift">
+  <div class="gT">Cadeau</div>
+  <div class="gS">Envoyez une carte-cadeau numérique.</div>
+  <div class="gH">EN VEDETTE</div>
+  <div class="gBig"><svg class="leaves" viewBox="0 0 360 200" preserveAspectRatio="none"><ellipse cx="300" cy="30" rx="70" ry="22" transform="rotate(-25 300 30)" fill="#2a4a3f"/><ellipse cx="60" cy="20" rx="60" ry="18" transform="rotate(20 60 20)" fill="#2a4a3f"/><circle cx="250" cy="20" r="10" fill="#c9a258"/><circle cx="320" cy="60" r="8" fill="#c9a258"/></svg><div class="w" id="gW"></div><div class="s" id="gS2"></div></div>
+  <div class="gH">CATÉGORIES</div>
+  <div class="gRow"><div><i style="background:#c9a258"></i><span id="gC1">Merci</span></div><div><i style="background:#7a4a2a"></i><span id="gC2">Joyeux anniversaire</span></div><div><i style="background:#296242"></i><span>Temps des Fêtes</span></div></div>
+ </div>
 
  <!-- RECHARGE -->
  <section id="scrReload" class="scr">
@@ -387,9 +475,9 @@ html,body{height:var(--vh,100%);overflow:hidden;background:#f3f3f1;font-family:"
 
  <nav id="nav">
   <div class="t on" data-t="scrAccueil"><svg width="30" height="28" viewBox="0 0 30 28"><path d="M15 1L1 13h4v14h7v-8h6v8h7V13h4L23 6.3V2h-4v1.2z" fill="#111"/></svg>Accueil</div>
-  <div class="t"><svg width="28" height="28" viewBox="0 0 28 28"><g fill="none" stroke="#111" stroke-width="3"><rect x="2" y="2" width="9" height="9" rx="1.5"/><rect x="17" y="2" width="9" height="9" rx="1.5"/><rect x="2" y="17" width="9" height="9" rx="1.5"/></g><path d="M16 16h4v4h-4zM22 16h4v4h-4zM19 20h4v3h-4zM16 23h3v3h-3zM23 23h3v3h-3z" fill="#111"/></svg>Scanner</div>
+  <div class="t" data-t="scrScan"><svg width="28" height="28" viewBox="0 0 28 28"><g fill="none" stroke="#111" stroke-width="3"><rect x="2" y="2" width="9" height="9" rx="1.5"/><rect x="17" y="2" width="9" height="9" rx="1.5"/><rect x="2" y="17" width="9" height="9" rx="1.5"/></g><path d="M16 16h4v4h-4zM22 16h4v4h-4zM19 20h4v3h-4zM16 23h3v3h-3zM23 23h3v3h-3z" fill="#111"/></svg>Scanner</div>
   <div class="t" data-t="scrMenu"><svg width="24" height="30" viewBox="0 0 24 30"><path d="M3 1h18v4h1l-2.5 24h-15L2 5h1z" fill="#111"/><circle cx="12" cy="15" r="4.3" fill="#fff"/></svg>Commander</div>
-  <div class="t"><svg width="30" height="28" viewBox="0 0 30 28"><path d="M2 9h26v6H2zM4 15h22v12H4z" fill="#111"/><path d="M15 9v18M15 9c-3-6-9-6-8-2 1 3 8 2 8 2zm0 0c3-6 9-6 8-2-1 3-8 2-8 2z" stroke="#fff" stroke-width="1.6" fill="none"/></svg>Cadeau</div>
+  <div class="t" id="giftTab"><svg width="30" height="28" viewBox="0 0 30 28"><path d="M2 9h26v6H2zM4 15h22v12H4z" fill="#111"/><path d="M15 9v18M15 9c-3-6-9-6-8-2 1 3 8 2 8 2zm0 0c3-6 9-6 8-2-1 3-8 2-8 2z" stroke="#fff" stroke-width="1.6" fill="none"/></svg>Cadeau</div>
   <div class="t" data-t="scrRec"><svg width="30" height="29" viewBox="0 0 30 29"><path d="M15 1l4.2 9.3 10.1 1-7.6 6.8 2.2 10L15 22.8 6.1 28.1l2.2-10L.7 11.3l10.1-1z" fill="#111"/></svg>Récompenses</div>
  </nav>
 </div>
@@ -438,6 +526,17 @@ html,body{height:var(--vh,100%);overflow:hidden;background:#f3f3f1;font-family:"
    <div class="row"><div class="lb"><i style="background:#3a3a3c">👁</i><span>Peek des chiffres<small>En bas du faux écran d’accueil</small></span></div><label class="sw"><input type="checkbox" id="sHPeek"><span></span></label></div>
   </div>
   <div class="hint">Mode Predict : OK valide le nombre et ouvre l’app. Mets-le sur l’icône Starbucks.</div>
+
+  <div class="cap">Révélation · Scanner et recherche</div>
+  <div class="grp">
+   <div class="row"><div class="lb"><i style="background:#203a32">★</i><span>Item forcé</span></div><input type="text" id="sForce"></div>
+   <div class="row col"><div class="lb"><i style="background:#111">▣</i><span>Le QR code ouvre<small>Scanné avec l’appareil photo d’un autre téléphone</small></span></div>
+    <div class="sg" id="sQR"><button data-v="img">Images Google</button><button data-v="web">Recherche Google</button><button data-v="txt">Texte seul</button></div></div>
+   <div class="row col"><div class="lb"><i style="background:#34c759">Aa</i><span>Texte affiché pendant le forçage<small>Lettre par lettre, peu importe ce qui est tapé. Vide = mélange automatique.</small></span></div><input type="text" id="sLook" class="full" placeholder="ex. Lwtte z la vqnille" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></div>
+   <div class="row"><div class="lb"><i style="background:#111">▣</i><span>QR = item cliqué<small>Sinon : toujours l’item forcé</small></span></div><label class="sw"><input type="checkbox" id="sQRF"><span></span></label></div>
+   <div class="row"><div class="lb"><i style="background:#296242">D.</i><span>Initiale du nom<small>Écran Scanner : « Michael D. »</small></span></div><input type="text" id="sInit"></div>
+  </div>
+  <div class="hint">Commander → touche « Précédents » : forçage activé (la loupe fonce un peu). « Menu » le désactive. Peu importe ce qu’on tape, c’est ton « texte affiché » qui apparaît, lettre par lettre, et la recherche propose l’item forcé. Le QR de l’onglet Scanner révèle le dernier item cliqué par le spectateur (ou l’item forcé si rien n’a été cliqué). Garde le doigt sur « Cadeau » : peek de ce qui a vraiment été tapé et de l’item consulté.</div>
 
   <div class="cap">Menu et calories</div>
   <div class="grp">
@@ -511,7 +610,7 @@ Boissons froides : Latte glacé, Cold brew, Caramel macchiato glacé, Latte avoi
 Frappuccino : Frappuccino Caramel, Frappuccino Moka, Frappuccino Crème vanille, Frappuccino Fraises et crème
 Thés : Chai latte, Matcha latte, London Fog, Thé vert
 Nourriture : Croissant au beurre, Muffin aux bleuets, Sandwich œuf bacon gouda, Biscuit aux brisures de chocolat, Gâteau-pop`;
-const DEF={mode:'predict',trig:'facedown',name:'Michael',base:29,exp:18,expD:'1 juin',bar:true,cal:250,peek:'discret',menu:MENU_DEF};
+const DEF={mode:'predict',trig:'facedown',name:'Michael',base:29,exp:18,expD:'1 juin',bar:true,cal:250,peek:'discret',menu:MENU_DEF,force:'Latte à la vanille',qr:'img',okPct:50,init:'D.',look:'Lwtte z la vqnille',qrFollow:true};
 let S={...DEF};
 try{Object.assign(S,JSON.parse(localStorage.getItem('sbx_set')||'{}'))}catch(e){}
 if(!['facedown','visible','pull'].includes(S.trig))S.trig='facedown';
@@ -625,7 +724,7 @@ function renderPeek(){
 /* ---------- navigation ---------- */
 let cur='scrAccueil';
 function show(id){
- cur=id;
+ cur=id;$('#gift').classList.remove('on');if(id==='scrScan')renderScan();
  $$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
  $$('#nav .t').forEach(t=>t.classList.toggle('on',t.dataset.t===id||(id==='scrItem'&&t.dataset.t==='scrMenu')));
  $('#nav').style.display=(id==='scrReload'||id==='scrItem')?'none':'flex';
@@ -872,12 +971,12 @@ $('#sIcon').addEventListener('change',e=>{
 /* ---------- réglages ---------- */
 const segSet=(id,v)=>$$('#'+id+' [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
 const segGet=id=>{const o=$('#'+id+' .on');return o?o.dataset.v:null};
-['sMode','sPeek','sTrig'].forEach(id=>$('#'+id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)segSet(id,b.dataset.v)}));
+['sMode','sPeek','sTrig','sQR'].forEach(id=>$('#'+id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)segSet(id,b.dataset.v)}));
 $$('#set .stp').forEach(st=>st.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const i=st.querySelector('input');i.value=Math.max(0,(parseInt(i.value)||0)+(+b.dataset.d))}));
 function fillSet(){
  segSet('sMode',S.mode);segSet('sTrig',S.trig);segSet('sPeek',S.peek);
  $('#sName').value=S.name;$('#sBase').value=S.base;$('#sExp').value=S.exp;$('#sExpD').value=S.expD;
- $('#sBar').checked=S.bar;$('#sCal').value=S.cal;$('#sHPeek').checked=S.hPeek!==false;menuCount();
+ $('#sBar').checked=S.bar;$('#sCal').value=S.cal;segSet('sQR',S.qr);$('#sForce').value=S.force;$('#sLook').value=S.look||'';$('#sQRF').checked=S.qrFollow!==false;$('#sInit').value=S.init;$('#sHPeek').checked=S.hPeek!==false;menuCount();
  
 }
 function readSet(){
@@ -886,6 +985,7 @@ function readSet(){
  S.base=Math.max(0,parseInt($('#sBase').value)||0);S.exp=Math.max(0,parseInt($('#sExp').value)||0);
  S.expD=$('#sExpD').value.trim()||'1 juin';S.cal=Math.max(0,parseInt($('#sCal').value)||0);
  S.hPeek=$('#sHPeek').checked;
+ S.qr=segGet('sQR')||'img';S.force=$('#sForce').value.trim()||'Latte à la vanille';S.look=$('#sLook').value;S.qrFollow=$('#sQRF').checked;S.init=$('#sInit').value.trim();
  save();
 }
 function openSet(){fillSet();$('#set').classList.add('on');$('#set .sbody').scrollTop=0;$('#sWarn').classList.remove('on');updGo()}
@@ -900,7 +1000,7 @@ $('#sGo').addEventListener('click',()=>{
   return;
  }
  readSet();if(S.trig==='facedown')askSensors();closeSet();start()});
-$('#sClose').addEventListener('click',()=>{if(homeMissing()){$('#sGo').click();return}readSet();closeSet();greet();renderMenu();renderPeek();if(!armed)setBal(bal)});
+$('#sClose').addEventListener('click',()=>{if(homeMissing()){$('#sGo').click();return}readSet();closeSet();greet();renderMenu();renderPeek();renderScan();if(!armed)setBal(bal)});
 $('#profileBtn').addEventListener('click',openSet);
 let tt=[];
 document.addEventListener('pointerdown',e=>{
@@ -997,9 +1097,160 @@ $('#iEdDel').addEventListener('click',async()=>{
  closeIEd();menuChanged();
 });
 
+
+/* ---------- QR code (générateur local, sans réseau) ---------- */
+const QR=(()=>{
+ const ECC={L:[0,7,10,15,20,26,18,20,24,30,18],M:[0,10,16,26,18,24,16,18,22,22,26]};
+ const NB={L:[0,1,1,1,1,1,2,2,2,2,4],M:[0,1,1,1,2,2,4,4,4,5,5]};
+ const FB={L:1,M:0};
+ const raw=v=>{let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r};
+ const ndc=(v,e)=>Math.floor(raw(v)/8)-ECC[e][v]*NB[e][v];
+ const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=((z<<1)^((z>>>7)*0x11D))&255;z^=((y>>>i)&1)*x}return z};
+ const div=d=>{const r=new Array(d).fill(0);r[d-1]=1;let root=1;for(let i=0;i<d;i++){for(let j=0;j<d;j++){r[j]=mul(r[j],root);if(j+1<d)r[j]^=r[j+1]}root=mul(root,2)}return r};
+ const rem=(data,dv)=>{const r=dv.map(()=>0);for(const b of data){const f=b^r.shift();r.push(0);dv.forEach((c,i)=>r[i]^=mul(c,f))}return r};
+ const MASK=[(x,y)=>(x+y)%2==0,(x,y)=>y%2==0,(x,y)=>x%3==0,(x,y)=>(x+y)%3==0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2==0,(x,y)=>x*y%2+x*y%3==0,(x,y)=>(x*y%2+x*y%3)%2==0,(x,y)=>((x+y)%2+x*y%3)%2==0];
+ return function(text,e='L'){
+  const bytes=[...new TextEncoder().encode(text)];
+  let v=1;for(;v<=10;v++)if(4+(v<10?8:16)+8*bytes.length<=ndc(v,e)*8)break;
+  if(v>10)return null;
+  const bb=[],ap=(val,k)=>{for(let i=k-1;i>=0;i--)bb.push((val>>>i)&1)};
+  ap(4,4);ap(bytes.length,v<10?8:16);bytes.forEach(b=>ap(b,8));
+  const cap=ndc(v,e)*8;ap(0,Math.min(4,cap-bb.length));ap(0,(8-bb.length%8)%8);
+  for(let p=0xEC;bb.length<cap;p^=0xEC^0x11)ap(p,8);
+  const data=[];for(let i=0;i<bb.length;i+=8){let x=0;for(let j=0;j<8;j++)x=x<<1|bb[i+j];data.push(x)}
+  const nb=NB[e][v],el=ECC[e][v],rc=Math.floor(raw(v)/8),ns=nb-rc%nb,sl=Math.floor(rc/nb),dv=div(el);
+  const blocks=[];for(let i=0,k=0;i<nb;i++){const d=data.slice(k,k+sl-el+(i<ns?0:1));k+=d.length;const ec=rem(d,dv);if(i<ns)d.push(0);blocks.push(d.concat(ec))}
+  const all=[];for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==sl-el||j>=ns)all.push(b[i])});
+  const n=v*4+17,M=[...Array(n)].map(()=>Array(n).fill(false)),F=[...Array(n)].map(()=>Array(n).fill(false));
+  const set=(x,y,d)=>{M[y][x]=d;F[y][x]=true};
+  for(let i=0;i<n;i++){set(6,i,i%2==0);set(i,6,i%2==0)}
+  const finder=(x,y)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const xx=x+dx,yy=y+dy,d=Math.max(Math.abs(dx),Math.abs(dy));if(xx>=0&&xx<n&&yy>=0&&yy<n)set(xx,yy,d!==2&&d!==4)}};
+  finder(3,3);finder(n-4,3);finder(3,n-4);
+  let al=[];if(v>1){const na=Math.floor(v/7)+2,st=Math.ceil((v*4+4)/(na*2-2))*2;al=[6];for(let p=n-7;al.length<na;p-=st)al.splice(1,0,p)}
+  const L=al.length-1;
+  al.forEach((a,i)=>al.forEach((b,j)=>{if((i==0&&j==0)||(i==0&&j==L)||(i==L&&j==0))return;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(a+dx,b+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}));
+  const fmt=m=>{const d=FB[e]<<3|m;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const bits=(d<<10|r)^0x5412,g=i=>((bits>>>i)&1)!==0;
+   for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+   for(let i=0;i<8;i++)set(n-1-i,8,g(i));for(let i=8;i<15;i++)set(8,n-15+i,g(i));set(8,n-8,true)};
+  fmt(0);
+  if(v>=7){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const bits=v<<12|r;for(let i=0;i<18;i++){const b=((bits>>>i)&1)!==0,a=n-11+i%3,c=Math.floor(i/3);set(a,c,b);set(c,a,b)}}
+  let i=0;
+  for(let right=n-1;right>=1;right-=2){if(right==6)right=5;for(let vt=0;vt<n;vt++)for(let j=0;j<2;j++){const x=right-j,up=((right+1)&2)==0,y=up?n-1-vt:vt;if(!F[y][x]&&i<all.length*8){M[y][x]=((all[i>>>3]>>>(7-(i&7)))&1)!==0;i++}}}
+  const apply=m=>{for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!F[y][x]&&MASK[m](x,y))M[y][x]=!M[y][x]};
+  const pen=()=>{let p=0,dark=0;
+   for(let a=0;a<n;a++){let rx=1,ry=1;for(let b=1;b<n;b++){if(M[a][b]===M[a][b-1])rx++;else{if(rx>=5)p+=rx-2;rx=1}if(M[b][a]===M[b-1][a])ry++;else{if(ry>=5)p+=ry-2;ry=1}}if(rx>=5)p+=rx-2;if(ry>=5)p+=ry-2}
+   for(let y=0;y<n-1;y++)for(let x=0;x<n-1;x++){const c=M[y][x];if(c===M[y][x+1]&&c===M[y+1][x]&&c===M[y+1][x+1])p+=3}
+   M.forEach(r=>r.forEach(c=>dark+=c));p+=(Math.ceil(Math.abs(dark*20-n*n*10)/(n*n))-1)*10;return p};
+  let best=0,bp=1e9;for(let m=0;m<8;m++){apply(m);fmt(m);const p=pen();if(p<bp){bp=p;best=m}apply(m)}
+  apply(best);fmt(best);
+  return M;
+ };
+})();
+function qrSvg(text,px){
+ const M=QR(text);if(!M)return '';
+ const n=M.length;let d='';M.forEach((r,y)=>r.forEach((c,x)=>{if(c)d+=`M${x} ${y}h1v1h-1z`}));
+ return `<svg width="${px}" height="${px}" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${d}" fill="#000"/></svg>`;
+}
+
+/* ---------- Scanner ---------- */
+let scMode='only';
+function qrText(){
+ const f=(S.qrFollow!==false&&lastItem&&lastItem.name)||S.force||'Latte à la vanille';
+ if(S.qr==='txt')return f;
+ return 'https://www.google.com/search?'+(S.qr==='img'?'tbm=isch&':'')+'q='+encodeURIComponent(f);
+}
+function renderScan(){
+ $('#scName').textContent=(S.name+' '+(S.init||'')).trim();
+ $('#scQR').innerHTML=qrSvg(qrText(),86);
+ $('#scH').innerHTML=scMode==='pay'?'Scanner pour payer et<br>accumuler des Étoiles':'Scanner pour<br>accumuler des Étoiles';
+ $('#scBal').style.display=scMode==='pay'?'block':'none';
+ $$('#scTabs div').forEach(d=>d.classList.toggle('act',d.dataset.s===scMode));
+}
+$('#scTabs').addEventListener('click',e=>{const d=e.target.closest('[data-s]');if(d){scMode=d.dataset.s;renderScan()}});
+
+/* ---------- Recherche du menu + forçage ---------- */
+let forced=false,sReal='',sShow='',tPtr=0,hist=[],peekTyped='';
+const norm=t=>String(t).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const NEI={q:'wa',w:'qeas',e:'wrds',r:'etdf',t:'ryfg',y:'tugh',u:'yihj',i:'uojk',o:'ipkl',p:'ol',a:'qwsz',s:'awedxz',d:'serfcx',f:'drtgvc',g:'ftyhbv',h:'gyujnb',j:'huikmn',k:'jiolm',l:'kop',z:'asx',x:'zsdc',c:'xdfv',v:'cfgb',b:'vghn',n:'bhjm',m:'njk'};
+const AZ='abcdefghijklmnopqrstuvwxyz',pick=t=>t[Math.floor(Math.random()*t.length)];
+function garble(c){
+ const lk=S.look||'';
+ if(lk.trim()){
+  const o=lk[tPtr];tPtr++;
+  if(o)return o;
+  const l=norm(c);return NEI[l]?pick(NEI[l]):pick(AZ);
+ }
+ const tg=norm(S.force||'');
+ if(/\s/.test(c)){const i=tg.indexOf(' ',tPtr);tPtr=i<0?tg.length:i+1;return ' '}
+ while(tg[tPtr]===' ')tPtr++;
+ const t=tg[tPtr];tPtr++;
+ const up=c!==c.toLowerCase();let o;
+ if(t&&/[a-z]/.test(t)){const r=Math.random()*100,ok=+S.okPct;o=r<ok?t:(r<ok+(100-ok)*.65?pick(NEI[t]):pick(AZ))}
+ else if(t)o=t;
+ else{const l=norm(c);o=NEI[l]?pick(NEI[l]):pick(AZ)}
+ return up?o.toUpperCase():o;
+}
+const mQ=$('#mQ');
+mQ.addEventListener('focus',()=>$('#scrMenu').classList.add('srch'));
+mQ.addEventListener('blur',()=>{if(!mQ.value)$('#scrMenu').classList.remove('srch')});
+mQ.addEventListener('keydown',e=>{if(e.key==='Enter')mQ.blur()});
+mQ.addEventListener('input',e=>{
+ const v=mQ.value;
+ if(!forced){sReal=sShow=v}
+ else{
+  const d=v.length-sShow.length;
+  if(d<0){const k=Math.max(0,v.length);sReal=sReal.slice(0,k);sShow=sShow.slice(0,k);tPtr=hist[k]??0;hist.length=k}
+  else if(d>0){const ins=(e.data&&e.data.length===d)?e.data:v.slice(v.length-d);for(const c of ins){hist.push(tPtr);sReal+=c;sShow+=garble(c)}}
+  mQ.value=sShow;
+ }
+ if(sReal.trim())peekTyped=sReal;
+ renderSearch();
+});
+function findItem(name){
+ const n=norm(name);
+ for(const c of parseMenu())for(const it of c.items)if(norm(it.name)===n)return {cat:c.cat,name:it.name,nw:it.nw};
+ return {cat:'Boissons chaudes',name,nw:false};
+}
+const sRow=it=>`<div class="mIt" data-cat="${esc(it.cat)}" data-name="${esc(it.name)}"><div class="pic">${itemPic(it.cat,it.name,58)}</div><div class="nm">${esc(it.name)}${it.nw?'<span class="nw">NOUVEAU</span>':''}</div></div>`;
+function renderSearch(){
+ const r=$('#searchRes');
+ if(!mQ.value.trim()){r.innerHTML='';return}
+ if(forced){
+  if(sReal.replace(/\s/g,'').length<2){r.innerHTML='';return}
+  const f=findItem(S.force);
+  r.innerHTML=`<div class="sDid">Vouliez-vous dire <b>${esc(f.name)}</b> ?</div>`+sRow(f);return;
+ }
+ const q=norm(mQ.value.trim()),hits=[];
+ parseMenu().forEach(c=>c.items.forEach(it=>{if(norm(it.name).includes(q)||norm(c.cat).includes(q))hits.push({cat:c.cat,...it})}));
+ r.innerHTML=hits.length?hits.map(sRow).join(''):`<div class="sNone">Aucun résultat pour « ${esc(mQ.value.trim())} »</div>`;
+}
+$('#searchRes').addEventListener('click',e=>{const r=e.target.closest('.mIt');if(r){mQ.blur();openItem(r.dataset.cat,r.dataset.name)}});
+function resetSearch(alsoForce){
+ sReal=sShow='';tPtr=0;hist=[];mQ.value='';$('#searchRes').innerHTML='';$('#scrMenu').classList.remove('srch');
+ if(alsoForce){forced=false;$('#scrMenu').classList.remove('forced');$$('#mTabs div').forEach(d=>d.classList.toggle('act',d.dataset.tab==='menu'))}
+}
+$('#mCancel').addEventListener('click',()=>{resetSearch(false);mQ.blur()});
+$('#mTabs').addEventListener('click',e=>{
+ const d=e.target.closest('[data-tab]');if(!d)return;
+ $$('#mTabs div').forEach(x=>x.classList.toggle('act',x===d));
+ const t=d.dataset.tab;
+ if(t==='prev'||t==='menu'){const f=t==='prev';if(f!==forced){forced=f;$('#scrMenu').classList.toggle('forced',f);resetSearch(false)}}
+});
+
+/* ---------- Cadeau : peek tant que le doigt est dessus ---------- */
+const gTab=$('#giftTab');
+function renderGift(){
+ const it=lastItem&&lastItem.name;
+ $('#gW').textContent=peekTyped||it||'Joyeux temps des Fêtes';
+ $('#gS2').textContent=peekTyped&&it?it:'Pour quelqu’un de spécial';
+}
+gTab.addEventListener('pointerdown',e=>{e.preventDefault();renderGift();$('#gift').classList.add('on');$$('#nav .t').forEach(t=>t.classList.toggle('on',t===gTab))});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>gTab.addEventListener(ev,()=>{if($('#gift').classList.contains('on'))show(cur)}));
+gTab.addEventListener('contextmenu',e=>e.preventDefault());
+
 function start(){
  bal=+S.base;armed=0;markArmed(false);buf=0;typed=false;$('#homePeek').textContent='';calLive=null;lastItem=null;
- greet();setBal(bal);renderMenu();renderPeek();show('scrAccueil');$('#scrAccueil').scrollTop=0;
+ greet();setBal(bal);renderMenu();renderPeek();resetSearch(true);peekTyped='';show('scrAccueil');$('#scrAccueil').scrollTop=0;
  $('#home').classList.toggle('on',S.mode==='predict');
 }
 
